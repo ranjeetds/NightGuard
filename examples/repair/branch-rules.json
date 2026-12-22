@@ -1,0 +1,1 @@
+[{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":true,"do_not_enforce_on_create":false,"required_status_checks":[{"context":"SonarCloud Code Analysis","integration_id":12526},{"context":"offline","integration_id":15368}]},"ruleset_source_type":"Repository","ruleset_source":"ranjeetds/NightGuard","ruleset_id":30229514}]

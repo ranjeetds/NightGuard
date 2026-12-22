@@ -1,0 +1,53 @@
+v20.17.0  make test
+TZ=America/Vancouver node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (America/Vancouver)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps
+TZ=Europe/Amsterdam node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (Europe/Amsterdam)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps
+
+v22.23.1  make test
+TZ=America/Vancouver node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (America/Vancouver)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps
+TZ=Europe/Amsterdam node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (Europe/Amsterdam)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps
+
+v24.13.0  make test
+TZ=America/Vancouver node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (America/Vancouver)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps
+TZ=Europe/Amsterdam node test.js
+[ OK ] Exports
+[ OK ] Day of year
+[ OK ] Time zones (Europe/Amsterdam)
+[ OK ] GMT
+[ OK ] Localization
+[ OK ] Time zone offset
+[ OK ] Cached timestamps

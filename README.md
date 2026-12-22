@@ -7,6 +7,47 @@ Reproduce a timezone-sensitive billing failure, isolate the change and test it b
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.
 
+## Follow a repair from failing example to checked PR
+
+Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reproduced **11 wrong months in 36 comparisons**, handed a failing observation to Tirion and tested its replacement on the actual ledger module. The candidate passed all 36 checks and a New Year regression test. Omega opened [draft PR #3](https://github.com/ranjeetds/NightGuard/pull/3), waited for the required scans on `f5bf0dd` and returned **REVIEW**. The ledger specifies UTC and zero-based months. PR #3 has since merged. Both live commands now verify the ledger and return **CLEAN** without a model call or a new PR.
+
+[Run trace](examples/repair/review.json) · [Morning decision](examples/repair/morning.md) · [Resume trace](examples/repair/resume.json) · [Active main rules](https://github.com/ranjeetds/NightGuard/rules/30229514) · [Failed and corrected revisions](examples/repair/gate-replay.json)
+
+This is a separate run on the monthly ledger example, independent of the overnight billing shift. The earlier [strftime fix and follow-up](examples/repair/upstream/) used a manually applied patch. The default publisher targets the monthly ledger. A [second live run](examples/repair/day.json) selected the billing module and reduced 12 incorrect day numbers to zero in local mode.
+
+### Reproduce locally
+
+With Node 22 and dependencies installed, these tests use offline inputs. The recovery test kills its own test child and checks that the saved diagnosis survives.
+
+```sh
+node --test repair.test.mjs
+node --test --test-name-pattern='SIGKILL during verifier' shift.test.mjs
+```
+
+For a live repair, use a clean checkout with the latest main commit available, Git, an authenticated GitHub CLI and configured Tirion. Run from the repository root. On an unfixed module the first command makes a model call and reads public checks. It writes only local artifacts. Publishing requires repository write access and an explicit flag.
+
+```sh
+git fetch origin main
+node repair.mjs --utc
+node repair.mjs --utc --publish
+```
+
+- The runner reads the committed `examples/ledger.mjs` and six synthetic inputs from protected main. It rejects modules outside the single-function contract. It sends Tirion the expression and a numeric mismatch with its zone. Only the exact matching UTC expression can enter the isolated test directory.
+- With publishing enabled, Omega creates a branch with the correction and regression test. It checks the parent and tree before opening a draft. It never force-pushes, approves or merges. The active ruleset requires both `offline` and `SonarCloud Code Analysis` from the expected apps. Unavailable, stale, pending or failed results cannot produce REVIEW.
+- Inspect `review.json` and `morning.md` in the printed run directory. To retry after a saved edit, run `node repair.mjs --utc --publish --resume RUN` with its folder name, for example `repair-5zYPQZ` if that directory is present locally. This restores and revalidates the edit, retests it and reuses a matching branch and PR. Before a checkpoint exists an interrupted model call may repeat. A different base, conflicting branch or closed PR requires human review. Once the example is fixed, the live reproduction stops. The offline tests remain reproducible.
+
+### Use a different module
+
+From the root of a trusted GitHub checkout, use the absolute path to NightGuard’s runner and explicitly select the repository and module. The command reads the selected repository’s current main revision from local Git. Fetch it first. Worktree changes are ignored. This example keeps the output local.
+
+```sh
+node /path/to/NightGuard/repair.mjs --utc --target OWNER/REPO src/period.mjs
+```
+
+The module must be a tracked, regular UTF-8 `.mjs` file containing a single named function export taking `iso` and returning a direct day, month or year getter on `new Date(iso)`. For example, `export function year(iso) { return new Date(iso).getFullYear(); }`. Use this only where the business contract requires UTC. NightGuard checks the same six synthetic timestamps and six host zones, then generates a New Year regression test for the selected function.
+
+The selected project must have protected `main` with strict, app-bound SonarCloud and `offline` checks and no bypass. Confirm your CI runs root `*.test.mjs` files. Add `--publish` only to open or reuse a draft in the named repository. For other projects use the local static audit below.
+
 ## Discover formatter errors from a checkout
 
 The discovery command [found an unfixed UTC day-of-year error](examples/discovery/README.md) in strftime 0.10.3. March 10 and 11, 2024 both returned day 70 on a Los Angeles host. The fix in [upstream PR #92](https://github.com/samsonjs/strftime/pull/92) reduced the discrepancy count from 2,926 to zero in 20,468 UTC day checks on the submitted revision. [Inspect the evidence](examples/discovery/) or run the independent check below.
@@ -43,7 +84,6 @@ NightGuard can also check one date projection against timestamps from a service 
 Run from this checkout with Git, POSIX diff, a configured Tirion CLI and a public SonarQube Cloud project. The clean source file must match HEAD and SonarQube must have passed that revision on the default branch.
 
 ```sh
-node audit.mjs examples/ledger.mjs 3 examples/periods.txt ranjeetds_NightGuard --utc
 # Your own project, with an explicit set of deployment zones
 node audit.mjs ../service/ledger.mjs 42 ../timestamps.txt YOUR_SONAR_KEY --utc UTC Asia/Kolkata America/New_York
 ```
@@ -92,7 +132,7 @@ Under `runs/<name>/`, inspect `shift.json` for deadlines, budget, decisions and 
 
 Run `node handoff.mjs quickcheck` after the live smoke example, or replace `quickcheck` with a completed shift name. This optional command requires a Git checkout, network access to SonarQube Cloud and an authenticated Tirion CLI. It makes a model request through Tirion. The separate Omega workflow checks saved assertions, verifies the SonarQube analysis against the local HEAD and requests a read-only review of the isolated candidate. A missing or stale gate blocks review. Inspect `runs/<name>/handoff.json`. The gate covers main, not the unmerged candidate. No merge is performed.
 
-Tirion built the live shift and its initial tests. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation.
+Tirion built the live shift, its initial tests and the initial repair contract. It supplied the correction in PR #3. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation.
 
 ## Inspect a recorded review
 

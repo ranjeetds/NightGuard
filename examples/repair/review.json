@@ -1,0 +1,118 @@
+{
+  "target": "examples/ledger.mjs",
+  "base": "9876fa99cdb4d358636bcbf2128095bd2c7f707c",
+  "mode": "draft",
+  "verdict": "REVIEW",
+  "steps": [
+    {
+      "time": "2026-12-22T15:29:12.646Z",
+      "step": "reproduce",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:12.899Z",
+      "step": "reproduce",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:29:12.907Z",
+      "step": "baseGate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:15.866Z",
+      "step": "baseGate",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:29:15.874Z",
+      "step": "tirionRepair",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:21.463Z",
+      "step": "tirionRepair",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:29:21.469Z",
+      "step": "testCandidate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:21.812Z",
+      "step": "testCandidate",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:29:21.819Z",
+      "step": "draft",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:30.517Z",
+      "step": "draft",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:29:30.526Z",
+      "step": "checks",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:29:32.743Z",
+      "step": "checks",
+      "status": "waiting"
+    },
+    {
+      "time": "2026-12-22T15:30:13.121Z",
+      "step": "checks",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:30:13.131Z",
+      "step": "result",
+      "status": "REVIEW"
+    }
+  ],
+  "original": {
+    "checks": 36,
+    "wrong": 11,
+    "first": {
+      "zone": "America/Los_Angeles",
+      "actual": 11,
+      "expected": 0
+    }
+  },
+  "policy": {
+    "id": 30229514,
+    "strict": true,
+    "checks": [
+      "SonarCloud Code Analysis",
+      "offline"
+    ]
+  },
+  "edit": {
+    "before": "new Date(iso).getMonth()",
+    "after": "new Date(iso).getUTCMonth()"
+  },
+  "corrected": {
+    "checks": 36,
+    "wrong": 0
+  },
+  "pr": {
+    "head": "f5bf0dda1eaa24ad3a6c868789ac2fa6fd816b0d",
+    "number": 3,
+    "url": "https://github.com/ranjeetds/NightGuard/pull/3"
+  },
+  "checks": [
+    {
+      "name": "SonarCloud Code Analysis",
+      "url": "https://sonarcloud.io/dashboard?id=ranjeetds_NightGuard&pullRequest=3"
+    },
+    {
+      "name": "offline",
+      "url": "https://github.com/ranjeetds/NightGuard/actions/runs/51096262690/job/157779158289"
+    }
+  ]
+}
