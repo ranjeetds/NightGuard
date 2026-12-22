@@ -1,0 +1,74 @@
+{
+  "mode": "--replay",
+  "verdict": "REPLAY_VERIFIED",
+  "steps": [
+    {
+      "time": "2026-12-22T17:20:01.970Z",
+      "step": "readGate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T17:20:03.659Z",
+      "step": "readGate",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T17:20:03.667Z",
+      "step": "tirionCorrection",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T17:20:08.597Z",
+      "step": "tirionCorrection",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T17:20:08.605Z",
+      "step": "compare",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T17:20:10.170Z",
+      "step": "compare",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T17:20:10.178Z",
+      "step": "recheck",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T17:20:10.921Z",
+      "step": "recheck",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T17:20:10.931Z",
+      "step": "result",
+      "status": "REPLAY_VERIFIED"
+    }
+  ],
+  "pr": {
+    "number": 5,
+    "before": "8495acc998792b38f62b8c753d8b233f595da371",
+    "after": "1f3ccd442b0aae03992a0ba2a0c34f7c96787be1"
+  },
+  "finding": {
+    "rule": "javascript:S2871",
+    "path": "lib/ordinal.mjs",
+    "line": 65,
+    "check": 157830467166
+  },
+  "comparator": "(a, b) => a.localeCompare(b)",
+  "patchUnchanged": true,
+  "checks": [
+    {
+      "name": "SonarCloud Code Analysis",
+      "url": "https://sonarcloud.io/dashboard?id=ranjeetds_NightGuard&pullRequest=5"
+    },
+    {
+      "name": "offline",
+      "url": "https://github.com/ranjeetds/NightGuard/actions/runs/51111078808/job/157831283371"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, agentStep,
   defineWorkflow, inputStep, outputStep } from "@future-agi/omega-core";
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -86,7 +86,29 @@ export function billingDay(iso) {
 }
 `;
 
-function boundaries(i) {
+// Execute only the two pinned modules, never JavaScript read from a run folder.
+export function replayBilling(original, candidate, before, final) {
+  if (original !== fixture || candidate !== fixture.replace(".getDate()", ".getUTCDate()"))
+    throw Error("Untrusted billing module");
+  const dir = mkdtempSync(join(root, "runs", "billing-replay-"));
+  try {
+    writeFileSync(join(dir, "original.mjs"), fixture);
+    writeFileSync(join(dir, "billing.mjs"), candidate);
+    for (const [name, rows] of [["original", before], ["billing", final]]) {
+      for (const [zone, cases] of Object.entries(Object.groupBy(rows, row => row.zone))) {
+        if (zone !== "UTC" && !zones.includes(zone)) throw Error("Unknown zone");
+        const measured = probe(dir, zone, cases.map(row => row.iso), name);
+        if (measured.some((row, i) => row.expected !== cases[i].expected || row.actual !== cases[i].actual))
+          throw Error("Billing replay mismatch");
+      }
+    }
+    return { baseline: before.length, candidate: final.length };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+export function boundaries(i) {
   const dst = new Date(Date.UTC(2026 + i, i % 2 ? 10 : 2, i % 2 ? 1 : 8, i % 2 ? 6 : 7));
   dst.setUTCDate(dst.getUTCDate() + (7 - dst.getUTCDay()) % 7);
   return { leap: `${2024 + 4 * i}-02-29T00:00:00Z`,

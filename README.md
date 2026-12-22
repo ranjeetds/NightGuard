@@ -30,6 +30,26 @@ node formatter-repair.mjs --verify
 
 The recovery test uses stand-in model responses and kills only its own child process. It checks that the saved diagnosis and deadline survive and that only the interrupted verifier retries. The Python check independently counts the recorded day numbers. The formatter replay uses Tirion’s saved expressions and should end with `result VERIFIED`. The [live shift](#live-shift-separate-from-npm-test-and-guardmjs) runs separately.
 
+## Recover from a failed SonarQube check
+
+In [PR #5](https://github.com/ranjeetds/NightGuard/pull/5), CI passed and SonarQube failed. That correction took a separate run. The formatter publisher now routes a draft through an Omega recovery workflow automatically. For an existing NightGuard draft you can start the same watcher explicitly.
+
+- `node recover-gate.mjs --replay` reads the original GitHub checks and annotation, verifies the [saved SonarQube issue](examples/formatter/sonar-finding.json) and asks Tirion for a fresh edit. It compares parsed code with the reviewed commit and checks the formatter patch byte for byte. [Recorded replay](examples/formatter/gate-replay.json). This command makes no remote changes.
+- `node recover-gate.mjs --watch PR_NUMBER FULL_HEAD_SHA` can write one correction to an open, owner-authored `codex/utc-*` draft in this repository. Use the full 40-character SHA from GitHub. Both commands need a configured Tirion CLI and signed-in GitHub CLI. The watcher needs write access.
+
+A green draft skips Tirion. A failing draft is eligible only when all required test runs pass and the SonarQube app reports one matching open S2871 finding. The only edit allowed is an explicit ascending comparator for a simple `Object.keys` sort in a validator assertion with ordered lowercase ASCII keys under `lib/`. Omega checks the proposed expression, parses the changed module and checks key ordering without executing code from the branch. GitHub must still have the expected head when it accepts the commit. Both app-bound checks must pass on the new revision before **REVIEW**. Changed branches, unsupported findings, failed tests and a second failed gate stop the workflow at **HOLD**. Nothing merges automatically.
+
+Inspect `review.json` in the printed run directory. A local reservation prevents a duplicate attempt on the same head. After an interruption inspect the draft before resuming. An existing correction can be checked again at its new SHA. A failed correction needs a human.
+
+## Morning report for a full shift
+
+Use a **private copy** of the run in a separate clean checkout of current main. Keep the folder under `runs/`, for example `runs/night-copy/`. Copy only `shift.json`, `events.jsonl`, `original.mjs`, `billing.mjs` and the completed `morning.md`. Exclude model response files. Do not publish raw local reports without reviewing them.
+
+- During the shift, `node handoff.mjs night-copy --preview` builds a local `progress.html` from a consistent snapshot without calling a model.
+- After completion, `node handoff.mjs night-copy --final` reserves one review and checks the 13 deadlines, elapsed event span, call accounting, agent selections and all UTC comparisons against the recorded data. It supports five-probe and eight-probe batches and independently checks the UTC controls. The candidate must match the approved getter change against the committed sample. A fresh Node process for each host zone reruns the original and corrected modules against the recorded timestamps. Omega verifies the protected base and its SonarQube analysis before requesting a Tirion decision. A missing or stale gate blocks review.
+
+Open `morning.html` in the copy and inspect `handoff.json`. The gate covers the base. The candidate stays local for a reviewer to confirm the billing contract. If a completed review stops unexpectedly, inspect the saved artifacts and the reservation before any retry. No run data is uploaded by the report generator.
+
 ## Follow a repair from failing example to checked PR
 
 Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reproduced **11 wrong months in 36 comparisons**, handed a failing observation to Tirion and tested its replacement on the actual ledger module. The candidate passed all 36 checks and a New Year regression test. Omega opened [draft PR #3](https://github.com/ranjeetds/NightGuard/pull/3), waited for the required scans on `f5bf0dd` and returned **REVIEW**. The ledger specifies UTC and zero-based months. PR #3 has since merged. Both live commands now verify the ledger and return **CLEAN** without a model call or a new PR.
