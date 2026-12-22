@@ -21,6 +21,31 @@ diff -u sample/billing.mjs runs/first/billing.mjs
 
 A diff exit status of 1 means the candidate changed. The original stays in sample/. No keys or external model calls are needed.
 
+## Audit a UTC contract in a real repository
+
+NightGuard can also check one date projection against timestamps from a service you maintain. Use a tracked JavaScript module with a direct call such as `new Date(iso).getMonth()`. Confirm first that the business rule really uses UTC. Local calendar contracts should stay local.
+
+Run from this checkout with Git, POSIX diff, a configured Tirion CLI and a public SonarQube Cloud project. The clean source file must match HEAD and SonarQube must have passed that revision on the default branch.
+
+```sh
+node audit.mjs examples/ledger.mjs 3 examples/periods.txt ranjeetds_NightGuard --utc
+# Your own project, with an explicit set of deployment zones
+node audit.mjs ../service/ledger.mjs 42 ../timestamps.txt YOUR_SONAR_KEY --utc UTC Asia/Kolkata America/New_York
+```
+
+Supply one UTC timestamp per line, such as `2026-03-01T00:15:00Z`, optionally with three millisecond digits. Limit the file to 10,000 rows and select up to 32 zones. Strip all identifiers. Use day-of-month, zero-based month or full-year getters. Other expressions require manual inspection.
+
+1. Omega parses the selected expression with Acorn. It models the local calendar using the Node runtime's time zone data. It never imports your application.
+2. When drift is reproducible, Omega checks the SonarQube analysis ID and revision. A missing, stale or failed scan stops the workflow before a model call.
+3. Tirion receives only a generic getter expression as the prompt. The timestamp file stays local. Tirion selects a replacement and the runner accepts only the matching UTC getter.
+4. The runner compares each UTC result with the ISO date and creates a local patch only after all comparisons pass. Review `morning.md`, `audit.json` and `candidate.patch` in the printed run folder. The diff can include private source context. Keep it local.
+
+For the six sample timestamps, the day-of-month audit found 12 mismatches in 36 zone comparisons. The proposed change reduced that to zero. A single timestamp may fail in several zones. This measures calendar projections, not the full application or customer impact.
+
+### Verify changes before merging
+
+Run `git apply --check /absolute/path/to/candidate.patch` from the target repository. Inspect the patch, test the actual application and submit it on a branch. The earlier base scan cannot certify a candidate. For NightGuard itself, check out the pull request head and run `node check-head.mjs` with GitHub CLI signed in. Omega requires successful GitHub Actions and SonarQube checks from the expected apps on that exact commit. A stale or missing check exits with an error. This command never merges or changes branch protection.
+
 ## Demonstrate recovery
 
 Choose a fresh name for each experiment. The first command intentionally terminates its own Node process with SIGKILL after Omega saves the failing baseline.
@@ -47,3 +72,9 @@ Run one process per fresh name. Repeat the same command to resume. The 13 deadli
 The two Omega agent steps use ephemeral, read-only Codex with bounded stdin and separate last-message files. The investigator sees actual assertions; the verifier independently picks offsets around previously unseen leap, month and New York DST boundaries. Only the exact UTC fixture and a fixed getter substitution are executable. Unsupported contracts, abstentions, exhausted attempts or failed checks block recommendation.
 
 Under `runs/<name>/`, inspect `shift.json` for deadlines, budget, decisions and evidence, `events.jsonl` for progress and `morning.md` for elapsed wall time and the review diff when verified. The sample is never patched.
+
+## Review a completed shift
+
+Run `node handoff.mjs quickcheck` after the live smoke example, or replace `quickcheck` with a completed shift name. This optional command requires a Git checkout, network access to SonarQube Cloud and an authenticated Tirion CLI. It makes a model request through Tirion. The separate Omega workflow checks saved assertions, verifies the SonarQube analysis against the local HEAD and requests a read-only review of the isolated candidate. A missing or stale gate blocks review. Inspect `runs/<name>/handoff.json`. The gate covers main, not the unmerged candidate. No merge is performed.
+
+Tirion built the live shift and its initial tests. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation.
