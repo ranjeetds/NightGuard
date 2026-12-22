@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calibrate, controls, sites } from "./lib/detection.mjs";
-import { oracle, corpus } from "./lib/calendar.mjs";
+import { readFileSync } from "node:fs";
+import { oracle, corpus, zones } from "./lib/calendar.mjs";
 test("fixed calendar boundaries and week years", () => {
   const utc = oracle("UTC");
   const sample = (iso) => utc(new Date(iso + "T00:00:00Z"));
@@ -37,4 +38,35 @@ test("switch locations are hints only, never inferred from comments", () => {
   assert.deepEqual(sites(src, "m"), [[3, 3]]);
   assert.deepEqual(sites(src, "d"), []);
   assert.deepEqual(sites("!invalid syntax", "s"), []);
+});
+
+test("published PR evidence covers every expected host, instant and UTC ordinal", () => {
+  const read = (name) =>
+    JSON.parse(readFileSync(new URL("./examples/discovery/" + name + ".json", import.meta.url), "utf8"));
+  const before = read("before");
+  const candidate = read("submitted");
+  const pr = read("pull-request");
+  const original = read("raw-before");
+  const corrected = read("raw-after");
+  const times = corpus();
+  const utc = oracle("UTC");
+  const expected = times.map((t) => utc(t).j);
+  assert.equal(pr.headRefOid, candidate.target.revision);
+  assert.equal(pr.baseRefOid, before.target.revision);
+  assert.deepEqual(before.probeHashes, candidate.probeHashes);
+  assert.equal(candidate.target.hashes[0], read("independent").candidate.sha256);
+  assert.deepEqual(original.instants, times.map((t) => t.toISOString()));
+  assert.deepEqual(original.instants, corrected.instants);
+  assert.deepEqual(original.isolated.map((r) => r.zone), zones);
+  assert.deepEqual(corrected.isolated.map((r) => r.zone), zones);
+  for (const [i, row] of original.isolated.entries()) {
+    assert.equal(row.values.length, expected.length);
+    const count = row.values.filter((day, k) => day !== expected[k]).length;
+    assert.equal(count, before.findings[0].byZone[row.zone]);
+    assert.deepEqual(corrected.isolated[i].values, expected);
+  }
+  const i = original.instants.indexOf("2024-03-11T00:15:00.000Z");
+  const la = zones.indexOf("America/Los_Angeles");
+  assert.equal(original.isolated[la].values[i], "070");
+  assert.equal(corrected.isolated[la].values[i], "071");
 });
