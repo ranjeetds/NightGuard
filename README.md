@@ -7,6 +7,29 @@ Reproduce a timezone-sensitive billing failure, isolate the change and test it b
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.
 
+## Verify the repair and crash recovery
+
+On a Los Angeles host, strftime 0.10.3 returned UTC day **070** for both March 10 and March 11. NightGuard found the mismatch while scanning three libraries. In [NightGuard PR #5](https://github.com/ranjeetds/NightGuard/pull/5), Omega reproduced it in a fresh clone of a pinned fork. Tirion supplied a calendar calculation. NightGuard validated the expressions, patched the temporary copy and reran the same 20,468 checks across 14 time zones. **2,926 wrong results fell to zero.** All 70 additional boundary checks and both project suites passed.
+
+| NightGuard revision | What happened |
+| --- | --- |
+| [8495acc](examples/formatter/first-run.json) | Omega returned **HOLD**. The [CI replay passed](https://github.com/ranjeetds/NightGuard/actions/runs/51110766175), but SonarQube flagged an implicit sort in NightGuard’s validator. |
+| [1f3ccd4](https://github.com/ranjeetds/NightGuard/compare/8495acc998792b38f62b8c753d8b233f595da371...1f3ccd442b0aae03992a0ba2a0c34f7c96787be1) | In a separate run, Omega asked Tirion for [an explicit comparator](examples/formatter/gate-fix.json). The formatter patch stayed unchanged. Omega returned **REVIEW** after the replay and both required checks passed. |
+| [390930e](https://github.com/ranjeetds/NightGuard/commit/390930ed388617422b585d1e5450fa82bbac1a6f) | We reviewed and merged the integration. [CI](https://github.com/ranjeetds/NightGuard/actions/runs/51112649468) and SonarQube passed on this main commit. |
+
+The gate covers NightGuard. The [upstream contribution](https://github.com/samsonjs/strftime/pull/92) is a separate change. See the [pinned source and replay instructions](examples/formatter/) and [candidate patch](examples/formatter/candidate.patch).
+
+From a clean checkout with Node 22, Git and Python 3, run the following commands. Package installation and the formatter replay need network access. No model credentials are required.
+
+```sh
+npm ci --ignore-scripts
+node --test --test-name-pattern='SIGKILL during verifier' shift.test.mjs
+python3 examples/discovery/verify.py
+node formatter-repair.mjs --verify
+```
+
+The recovery test uses stand-in model responses and kills only its own child process. It checks that the saved diagnosis and deadline survive and that only the interrupted verifier retries. The Python check independently counts the recorded day numbers. The formatter replay uses Tirion’s saved expressions and should end with `result VERIFIED`. The [live shift](#live-shift-separate-from-npm-test-and-guardmjs) runs separately.
+
 ## Follow a repair from failing example to checked PR
 
 Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reproduced **11 wrong months in 36 comparisons**, handed a failing observation to Tirion and tested its replacement on the actual ledger module. The candidate passed all 36 checks and a New Year regression test. Omega opened [draft PR #3](https://github.com/ranjeetds/NightGuard/pull/3), waited for the required scans on `f5bf0dd` and returned **REVIEW**. The ledger specifies UTC and zero-based months. PR #3 has since merged. Both live commands now verify the ledger and return **CLEAN** without a model call or a new PR.
@@ -17,11 +40,10 @@ This is a separate run on the monthly ledger example, independent of the overnig
 
 ### Reproduce locally
 
-With Node 22 and dependencies installed, these tests use offline inputs. The recovery test kills its own test child and checks that the saved diagnosis survives.
+After installing dependencies, run the offline ledger tests.
 
 ```sh
 node --test repair.test.mjs
-node --test --test-name-pattern='SIGKILL during verifier' shift.test.mjs
 ```
 
 For a live repair, use a clean checkout with the latest main commit available, Git, an authenticated GitHub CLI and configured Tirion. Run from the repository root. On an unfixed module the first command makes a model call and reads public checks. It writes only local artifacts. Publishing requires repository write access and an explicit flag.
@@ -141,3 +163,11 @@ Tirion built the live shift, its initial tests and the initial repair contract. 
 These are two separate live demonstrations using the public billing sample at commit `3dcedc4`. The audit used the six rows in `examples/periods.txt` against `sample/billing.mjs` line 3. The recovery handoff used a single interrupted smoke run. Neither log represents the six-hour shift.
 
 The audit and handoff assume Git and diff in `/usr/bin`. They locate Tirion and GitHub CLI in standard system, Homebrew or user-local bin directories and reject group-writable or world-writable binaries. Keep the run directory private. A failed workflow leaves a HOLD result. Inspect the last started step, resolve it, then rerun the command.
+
+## License and attribution
+
+NightGuard was created by [Ranjeet Dhumal](https://github.com/ranjeetds) and is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. When distributing a derivative work, retain applicable attribution as described in section 4 of the license.
+
+Suggested credit for documentation and project pages is “Built with [NightGuard](https://github.com/ranjeetds/NightGuard) by Ranjeet Dhumal.”
+
+The strftime.js excerpts in the example patches retain their [original MIT notice](examples/discovery/NOTICE).

@@ -1,0 +1,10 @@
+NightGuard
+Copyright 2026 Ranjeet Dhumal
+
+Created by Ranjeet Dhumal (ranjeetds)
+https://github.com/ranjeetds/NightGuard
+
+The strftime.js excerpts in examples/discovery/calendar.patch and
+examples/formatter/candidate.patch are from samsonjs/strftime.
+Copyright 2010 - 2021 Sami Samhuri. See examples/discovery/NOTICE for
+the original copyright notice and MIT license.
