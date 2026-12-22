@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="NightGuard checks UTC billing across time zones. Inspect sample invoices and the real SonarQube recovery on PR #8."
+    />
+    <title>NightGuard · Morning report</title>
+    <link rel="icon" href="moon.svg" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="logo" href="index.html"
+          ><strong><i></i>NightGuard</strong></a
+        >
+        <nav>
+          <a href="index.html" aria-current="page">Morning report</a
+          ><a href="recovery.html">Gate recovery</a>
+        </nav>
+        <a class="github" href="https://github.com/ranjeetds/NightGuard"
+          >GitHub ↗</a
+        >
+      </header>
+      <section class="hero">
+        <span class="flag Running">Checkpoint 09 / 13</span
+        ><span class="stamp">22 Dec 2026 · 22:47 IST</span>
+        <h1>One invoice, two dates.</h1>
+        <p>
+          NightGuard caught a billing error in nine time zones. The UTC fix
+          passed every check so far. Four batches remained at this checkpoint.
+        </p>
+      </section>
+      <dl class="stats">
+        <div>
+          <dt>Zones verified</dt>
+          <dd>9 / 13</dd>
+          <small>4h 0m 12s logged</small>
+        </div>
+        <div>
+          <dt>Baseline errors</dt>
+          <dd>9</dd>
+          <small>Wrong invoice days</small>
+        </div>
+        <div>
+          <dt>Batch checks</dt>
+          <dd>45</dd>
+          <small>Candidate comparisons</small>
+        </div>
+        <div>
+          <dt>Retries</dt>
+          <dd>0</dd>
+          <small>18 calls reserved</small>
+        </div>
+      </dl>
+      <div class="track">
+        <i class="done" title="America/Los_Angeles"></i
+        ><i class="done" title="Asia/Kolkata"></i
+        ><i class="done" title="Pacific/Kiritimati"></i
+        ><i class="done" title="America/St_Johns"></i
+        ><i class="done" title="Australia/Adelaide"></i
+        ><i class="done" title="Pacific/Honolulu"></i
+        ><i class="done" title="Asia/Kathmandu"></i
+        ><i class="done" title="Europe/Berlin"></i
+        ><i class="done" title="America/Sao_Paulo"></i
+        ><i class="" title="Pacific/Chatham"></i
+        ><i class="" title="Australia/Lord_Howe"></i
+        ><i class="" title="America/New_York"></i
+        ><i class="" title="Pacific/Pago_Pago"></i>
+      </div>
+      <div class="legend">
+        <span>Started 22 Dec · 18:46:54</span
+        ><span>Last scheduled 23 Dec · 00:46:54 IST</span>
+      </div>
+      <section class="cards">
+        <article>
+          <small>Sample invoice · UTC billing</small>
+          <h2>February or March?</h2>
+          <div class="case">
+            <small>America/Los Angeles · 2026-03-01 00:15:00 UTC</small>
+            <div class="compare">
+              <div>Original <b>Feb 28</b></div>
+              <span>→</span>
+              <div>Candidate <b>Mar 1</b></div>
+              <div>UTC contract <b>Mar 1</b></div>
+            </div>
+          </div>
+          <pre><span>−  new Date(iso).getDate()</span>
+<span>+  new Date(iso).getUTCDate()</span></pre>
+          <p>
+            The original getter uses the server’s local calendar. The candidate
+            reads the UTC day on every host.
+          </p>
+        </article>
+        <aside>
+          <small>Human review</small>
+          <h3>Which date should we bill?</h3>
+          <p>
+            At 00:15 UTC on March 1, it’s still February 28 in Los Angeles. The
+            sample contract uses UTC.
+          </p>
+          <dl>
+            <div>
+              <dt>Candidate checks</dt>
+              <dd>45 passed</dd>
+            </div>
+            <div>
+              <dt>Full shift</dt>
+              <dd class="wait">Pending</dd>
+            </div>
+            <div>
+              <dt>Auto-merge</dt>
+              <dd>Off</dd>
+            </div>
+          </dl>
+          <p>
+            Wait for the final replay and Tirion’s review before accepting the
+            change.
+          </p>
+        </aside>
+      </section>
+      <a class="next" href="recovery.html"
+        ><span
+          ><b>Inside the quality gate</b>See how Omega and Tirion recovered a
+          failed SonarQube check on a separate draft PR.</span
+        ><em>View recovery →</em></a
+      >
+      <section id="batches">
+        <h2>Batch evidence</h2>
+        <p>
+          Open a zone to compare the sample outputs. Times are the scheduled
+          starts in IST. These results reflect the saved checkpoint.
+        </p>
+        <div class="ledger">
+          <details>
+            <summary>
+              <span>18:46:54</span><strong>America/Los Angeles</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-03-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-03-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2026-03-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2026-03-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2026-03-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2026-03-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2024-02-29T00:00:01.000Z</td>
+                      <td>29</td>
+                      <td>29</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Los_Angeles</td>
+                      <td>2025-01-01T00:00:01.000Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2026-03-08T06:59:59.000Z</td>
+                      <td>8</td>
+                      <td>8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>19:16:54</span><strong>Asia/Kolkata</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-04-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-04-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2026-04-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2026-04-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>2</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2026-04-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2026-04-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2028-02-29T00:00:01.000Z</td>
+                      <td>29</td>
+                      <td>29</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kolkata</td>
+                      <td>2025-01-31T23:59:59.000Z</td>
+                      <td>31</td>
+                      <td>31</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2027-11-07T06:00:01.000Z</td>
+                      <td>7</td>
+                      <td>7</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>19:46:54</span><strong>Pacific/Kiritimati</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-05-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-05-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2026-05-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2026-05-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>2</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2026-05-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2026-05-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2032-02-28T23:59:59.000Z</td>
+                      <td>28</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Kiritimati</td>
+                      <td>2025-02-28T23:59:59.000Z</td>
+                      <td>28</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2028-03-12T07:00:01.000Z</td>
+                      <td>12</td>
+                      <td>12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>20:16:54</span><strong>America/St Johns</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-06-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-06-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>America/St_Johns</td>
+                      <td>2026-06-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>31</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>America/St_Johns</td>
+                      <td>2026-06-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/St_Johns</td>
+                      <td>2026-06-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/St_Johns</td>
+                      <td>2026-06-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/St_Johns</td>
+                      <td>2036-02-29T00:00:01.000Z</td>
+                      <td>29</td>
+                      <td>29</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/St_Johns</td>
+                      <td>2025-04-01T00:00:01.000Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2029-11-04T05:59:59.000Z</td>
+                      <td>4</td>
+                      <td>4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>20:46:54</span><strong>Australia/Adelaide</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-07-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-07-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2026-07-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2026-07-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>2</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2026-07-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2026-07-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2040-02-28T23:59:59.000Z</td>
+                      <td>28</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Australia/Adelaide</td>
+                      <td>2025-04-30T23:59:59.000Z</td>
+                      <td>30</td>
+                      <td>30</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2030-03-10T07:00:01.000Z</td>
+                      <td>10</td>
+                      <td>10</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>21:16:54</span><strong>Pacific/Honolulu</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-08-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-08-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2026-08-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>31</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2026-08-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2026-08-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2026-08-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2044-02-29T00:00:01.000Z</td>
+                      <td>29</td>
+                      <td>29</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Pacific/Honolulu</td>
+                      <td>2025-06-01T00:00:01.000Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2031-11-02T05:59:59.000Z</td>
+                      <td>2</td>
+                      <td>2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>21:46:54</span><strong>Asia/Kathmandu</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-09-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-09-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2026-09-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2026-09-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>2</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2026-09-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2026-09-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2048-02-28T23:59:59.000Z</td>
+                      <td>28</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Asia/Kathmandu</td>
+                      <td>2025-06-30T23:59:59.000Z</td>
+                      <td>30</td>
+                      <td>30</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2032-03-14T07:00:01.000Z</td>
+                      <td>14</td>
+                      <td>14</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>22:16:54</span><strong>Europe/Berlin</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-10-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-10-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>Europe/Berlin</td>
+                      <td>2026-10-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>Europe/Berlin</td>
+                      <td>2026-10-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>2</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Europe/Berlin</td>
+                      <td>2026-10-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Europe/Berlin</td>
+                      <td>2026-10-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Europe/Berlin</td>
+                      <td>2052-02-28T23:59:59.000Z</td>
+                      <td>28</td>
+                      <td>28</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>Europe/Berlin</td>
+                      <td>2025-07-31T23:59:59.000Z</td>
+                      <td>31</td>
+                      <td>31</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2033-11-06T06:00:01.000Z</td>
+                      <td>6</td>
+                      <td>6</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>22:46:54</span><strong>America/Sao Paulo</strong
+              ><span class="baseline">1 wrong</span
+              ><span class="status Passed">5 passed</span>
+            </summary>
+            <div class="more">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Phase</th>
+                      <th>Host</th>
+                      <th>Instant · UTC</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-11-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>UTC</td>
+                      <td>2026-11-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="miss">
+                      <td>Baseline</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2026-11-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>31</td>
+                    </tr>
+                    <tr class="">
+                      <td>Baseline</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2026-11-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2026-11-01T00:15:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2026-11-01T23:45:00Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2056-02-29T00:00:01.000Z</td>
+                      <td>29</td>
+                      <td>29</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/Sao_Paulo</td>
+                      <td>2025-09-01T00:00:01.000Z</td>
+                      <td>1</td>
+                      <td>1</td>
+                    </tr>
+                    <tr class="">
+                      <td>Candidate</td>
+                      <td>America/New_York</td>
+                      <td>2034-03-12T06:59:59.000Z</td>
+                      <td>12</td>
+                      <td>12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span>23:16:54</span><strong>Pacific/Chatham</strong
+              ><span class="baseline">—</span
+              ><span class="status Due">Due</span>
+            </summary>
+            <div class="more">This batch was scheduled after the snapshot.</div>
+          </details>
+          <details>
+            <summary>
+              <span>23:46:54</span><strong>Australia/Lord Howe</strong
+              ><span class="baseline">—</span
+              ><span class="status Due">Due</span>
+            </summary>
+            <div class="more">This batch has no observations yet.</div>
+          </details>
+          <details>
+            <summary>
+              <span>00:16:54</span><strong>America/New York</strong
+              ><span class="baseline">—</span
+              ><span class="status Due">Due</span>
+            </summary>
+            <div class="more">This batch has no observations yet.</div>
+          </details>
+          <details>
+            <summary>
+              <span>00:46:54</span><strong>Pacific/Pago Pago</strong
+              ><span class="baseline">—</span
+              ><span class="status Due">Due</span>
+            </summary>
+            <div class="more">This batch has no observations yet.</div>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <span>NightGuard · Ranjeet Dhumal</span
+        ><a href="https://github.com/ranjeetds/NightGuard/blob/main/NOTICE"
+          >Attribution</a
+        ><a href="https://github.com/ranjeetds/NightGuard/blob/main/LICENSE"
+          >Apache 2.0</a
+        ><a href="https://github.com/ranjeetds/NightGuard">Source ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+{
+  "scope": "Controlled regression on a real draft PR. No merge.",
+  "url": "https://github.com/ranjeetds/NightGuard/pull/8",
+  "elapsedSeconds": 114,
+  "trial": {
+    "mode": "--watch",
+    "verdict": "REVIEW",
+    "steps": [
+      {
+        "time": "2026-12-22T17:33:47.727Z",
+        "step": "inspectGate",
+        "status": "started"
+      },
+      {
+        "time": "2026-12-22T17:34:34.966Z",
+        "step": "inspectGate",
+        "status": "passed"
+      },
+      {
+        "time": "2026-12-22T17:34:34.984Z",
+        "step": "diagnose",
+        "status": "started"
+      },
+      {
+        "time": "2026-12-22T17:34:37.481Z",
+        "step": "diagnose",
+        "status": "passed"
+      },
+      {
+        "time": "2026-12-22T17:34:37.489Z",
+        "step": "tirionCorrection",
+        "status": "started"
+      },
+      {
+        "time": "2026-12-22T17:34:42.090Z",
+        "step": "tirionCorrection",
+        "status": "passed"
+      },
+      {
+        "time": "2026-12-22T17:34:42.096Z",
+        "step": "updateDraft",
+        "status": "started"
+      },
+      {
+        "time": "2026-12-22T17:34:48.295Z",
+        "step": "updateDraft",
+        "status": "passed"
+      },
+      {
+        "time": "2026-12-22T17:34:48.317Z",
+        "step": "recheck",
+        "status": "started"
+      },
+      {
+        "time": "2026-12-22T17:34:49.852Z",
+        "step": "checks",
+        "status": "waiting"
+      },
+      {
+        "time": "2026-12-22T17:35:41.536Z",
+        "step": "recheck",
+        "status": "passed"
+      },
+      {
+        "time": "2026-12-22T17:35:41.545Z",
+        "step": "result",
+        "status": "REVIEW"
+      }
+    ],
+    "base": "e7a3104bc3596b304b393b012dbec256cfddbe66",
+    "pr": {
+      "number": 8,
+      "head": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1"
+    },
+    "gate": {
+      "original": "6566fe96180bfbc4e79a27f5e889d8a44c666e2d",
+      "verdict": "REVIEW",
+      "initial": "HOLD",
+      "finding": {
+        "rule": "javascript:S2871",
+        "path": "lib/ordinal.mjs",
+        "line": 66,
+        "check": 157878491294
+      },
+      "comparator": "(a, b) => a.localeCompare(b)",
+      "corrected": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1",
+      "checks": [
+        {
+          "name": "SonarCloud Code Analysis",
+          "url": "https://sonarcloud.io/dashboard?id=ranjeetds_NightGuard&pullRequest=8"
+        },
+        {
+          "name": "offline",
+          "url": "https://github.com/ranjeetds/NightGuard/actions/runs/51124635970/job/157879040514"
+        }
+      ]
+    }
+  },
+  "issue": {
+    "rule": "javascript:S2871",
+    "component": "ranjeetds_NightGuard:lib/ordinal.mjs",
+    "line": 66,
+    "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "key": "AaKe0VVAiM97KB5CSz3B",
+    "status": "OPEN",
+    "pullRequest": "8"
+  },
+  "checksBefore": [
+    {
+      "app_id": 12526,
+      "conclusion": "failure",
+      "details_url": "https://sonarcloud.io/dashboard?id=ranjeetds_NightGuard&pullRequest=8",
+      "head_sha": "6566fe96180bfbc4e79a27f5e889d8a44c666e2d",
+      "id": 157878491294,
+      "name": "SonarCloud Code Analysis",
+      "status": "completed"
+    },
+    {
+      "app_id": 15368,
+      "conclusion": "success",
+      "details_url": "https://github.com/ranjeetds/NightGuard/actions/runs/51124375333/job/157878113946",
+      "head_sha": "6566fe96180bfbc4e79a27f5e889d8a44c666e2d",
+      "id": 157878113946,
+      "name": "offline",
+      "status": "completed"
+    },
+    {
+      "app_id": 15368,
+      "conclusion": "success",
+      "details_url": "https://github.com/ranjeetds/NightGuard/actions/runs/51124333350/job/157877966061",
+      "head_sha": "6566fe96180bfbc4e79a27f5e889d8a44c666e2d",
+      "id": 157877966061,
+      "name": "offline",
+      "status": "completed"
+    }
+  ],
+  "checksAfter": [
+    {
+      "app_id": 12526,
+      "conclusion": "success",
+      "details_url": "https://sonarcloud.io/dashboard?id=ranjeetds_NightGuard&pullRequest=8",
+      "head_sha": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1",
+      "id": 157879350962,
+      "name": "SonarCloud Code Analysis",
+      "status": "completed"
+    },
+    {
+      "app_id": 15368,
+      "conclusion": "success",
+      "details_url": "https://github.com/ranjeetds/NightGuard/actions/runs/51124635970/job/157879040514",
+      "head_sha": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1",
+      "id": 157879040514,
+      "name": "offline",
+      "status": "completed"
+    },
+    {
+      "app_id": 15368,
+      "conclusion": "success",
+      "details_url": "https://github.com/ranjeetds/NightGuard/actions/runs/51124629762/job/157879012806",
+      "head_sha": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1",
+      "id": 157879012806,
+      "name": "offline",
+      "status": "completed"
+    }
+  ],
+  "change": {
+    "files": [
+      {
+        "additions": 1,
+        "deletions": 1,
+        "filename": "lib/ordinal.mjs",
+        "patch": "@@ -63,7 +63,7 @@ function allow(answer, expressions) {\n export function decode(answer) {\n   const reply = JSON.parse(answer);\n   assert.deepEqual(\n-    Object.keys(reply).sort(),\n+    Object.keys(reply).sort((a, b) => a.localeCompare(b)),\n     [\"current\", \"ordinal\", \"start\"],\n   );\n   const current = allow(reply.current, ["
+      }
+    ],
+    "parents": [
+      "6566fe96180bfbc4e79a27f5e889d8a44c666e2d"
+    ],
+    "sha": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1"
+  },
+  "sonar": {
+    "sha": "9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1",
+    "status": {
+      "qualityGateStatus": "OK",
+      "bugs": 0,
+      "vulnerabilities": 0,
+      "codeSmells": 0
+    },
+    "analysisDate": "2026-12-22T17:34:54+0000"
+  }
+}

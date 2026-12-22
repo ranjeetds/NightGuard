@@ -7,6 +7,16 @@ Reproduce a timezone-sensitive billing failure, isolate the change and test it b
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.
 
+## Explore the morning report
+
+[Open the dashboard](https://ranjeetds.github.io/NightGuard/) · [Inspect gate recovery](https://ranjeetds.github.io/NightGuard/recovery.html) · [Recorded checks and diff](docs/gate.json)
+
+The dashboard is a dated snapshot of the sample billing run at batch 9 of 13. Open a zone to compare the expected and observed billing days. The public page omits private agent responses and raw logs.
+
+| [Morning report](https://ranjeetds.github.io/NightGuard/) | [SonarQube recovery](https://ranjeetds.github.io/NightGuard/recovery.html) |
+| --- | --- |
+| [![Sample invoice shifting from February 28 to March 1 and the nine-zone checkpoint](docs/images/morning.png)](docs/images/morning.png) | [![Actual failed and corrected revisions on PR 8 with the workflow timeline](docs/images/recovery.png)](docs/images/recovery.png) |
+
 ## Verify the repair and crash recovery
 
 On a Los Angeles host, strftime 0.10.3 returned UTC day **070** for both March 10 and March 11. NightGuard found the mismatch while scanning three libraries. In [NightGuard PR #5](https://github.com/ranjeetds/NightGuard/pull/5), Omega reproduced it in a fresh clone of a pinned fork. Tirion supplied a calendar calculation. NightGuard validated the expressions, patched the temporary copy and reran the same 20,468 checks across 14 time zones. **2,926 wrong results fell to zero.** All 70 additional boundary checks and both project suites passed.
@@ -31,6 +41,8 @@ node formatter-repair.mjs --verify
 The recovery test uses stand-in model responses and kills only its own child process. It checks that the saved diagnosis and deadline survive and that only the interrupted verifier retries. The Python check independently counts the recorded day numbers. The formatter replay uses Tirion’s saved expressions and should end with `result VERIFIED`. The [live shift](#live-shift-separate-from-npm-test-and-guardmjs) runs separately.
 
 ## Recover from a failed SonarQube check
+
+**Live test on [draft PR #8](https://github.com/ranjeetds/NightGuard/pull/8).** We deliberately restored the S2871 warning from #5 on an isolated branch and added tests for missing and reordered keys. Both CI jobs passed while SonarQube failed. Omega matched the finding, asked Tirion for the comparator and applied [one conditional commit](https://github.com/ranjeetds/NightGuard/commit/9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1). Both required checks passed on the corrected revision. The workflow returned **REVIEW** in 114 seconds, including CI wait time. The validator matched the base again, all 44 tests passed on the draft and the date patch stayed unchanged. The test did not merge the draft.
 
 In [PR #5](https://github.com/ranjeetds/NightGuard/pull/5), CI passed and SonarQube failed. That correction took a separate run. The formatter publisher now routes a draft through an Omega recovery workflow automatically. For an existing NightGuard draft you can start the same watcher explicitly.
 
