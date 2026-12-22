@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { schedule } from "./shift.mjs";
+import { readFileSync, mkdirSync } from "node:fs";
+import { schedule, replayBilling } from "./shift.mjs";
 import { reconstruct, verifyNight } from "./lib/night-evidence.mjs";
 import { render } from "./lib/morning.mjs";
 
@@ -88,6 +89,7 @@ test("review needs matching main gate and Tirion decision. Escape text in HTML",
   const { s, events, summary } = fixture();
   const p = {
     night: verifyNight(s, events, summary),
+    rerun: { candidate: s.final.length },
     policy: { strict: true },
     revision: "a".repeat(40),
     verdict: "REVIEW",
@@ -108,4 +110,23 @@ test("review needs matching main gate and Tirion decision. Escape text in HTML",
   ])
     assert.match(render(s, events, { ...p, ...item }), /Hold the change/);
   assert.match(render(s, events, { verdict: "PREVIEW" }), /still running/);
+});
+
+test("re-execute only trusted billing modules and reject altered observations", () => {
+  mkdirSync("runs", { recursive: true });
+  const original = readFileSync("sample/billing.mjs", "utf8");
+  const candidate = original.replace(".getDate()", ".getUTCDate()");
+  const { s } = fixture();
+  const b = s.queue[0];
+  const measured = replayBilling(original, candidate, b.before, b.after);
+  assert.deepEqual(measured, { baseline: 4, candidate: 5 });
+  assert.throws(
+    () => replayBilling(original, original, b.before, b.after),
+    /Untrusted/,
+  );
+  b.before[0].actual = 27;
+  assert.throws(
+    () => replayBilling(original, candidate, b.before, b.after),
+    /mismatch/,
+  );
 });

@@ -1,3 +1,4 @@
+import { replayBilling } from "./shift.mjs";
 import { verifyNight } from "./lib/night-evidence.mjs";
 import { render } from "./lib/morning.mjs";
 import { baseline, forRepo } from "./lib/repair-github.mjs";
@@ -99,6 +100,14 @@ const jobs = {
       read(dir + "billing.mjs") ===
         source.replace(".getDate()", ".getUTCDate()"),
     );
+    if (!state.smoke) {
+      proof.rerun = replayBilling(
+        source,
+        read(dir + "billing.mjs"),
+        state.queue.flatMap((row) => row.before),
+        state.final,
+      );
+    }
     return { checks: proof.checks };
   },
   async sonar() {
