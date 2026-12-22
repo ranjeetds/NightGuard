@@ -16,6 +16,8 @@ test("a hard stop after diagnosis resumes at repair exactly once", () => {
   assert.deepEqual(JSON.parse(read("state.json")).nextNodeIds, ["repair"]);
   const resumed = run();
   assert.equal(resumed.status, 0, resumed.stderr);
+  assert.match(read("morning.md"), /UTC fix ready for review/);
+  assert.equal(resumed.stdout.trim(), "Review morning.md in the run directory.");
   const log = read("events.jsonl");
   const rows = log
     .trim()
@@ -27,7 +29,9 @@ test("a hard stop after diagnosis resumes at repair exactly once", () => {
     [true, false, false, true, true, true],
   );
   assert.ok(readFileSync("sample/billing.mjs", "utf8").includes(".getDate()"));
-  assert.equal(run().status, 0);
+  const replay = run();
+  assert.equal(replay.status, 0);
+  assert.equal(replay.stdout.trim(), "Already finished\nReview morning.md in the run directory.");
   assert.equal(read("events.jsonl"), log);
 });
 test("run directory cannot escape runs", () => {

@@ -1,5 +1,8 @@
 # NightGuard
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ranjeetds_NightGuard&metric=alert_status)](https://sonarcloud.io/project/overview?id=ranjeetds_NightGuard)
+[![NightGuard tests](https://github.com/ranjeetds/NightGuard/actions/workflows/test.yml/badge.svg)](https://github.com/ranjeetds/NightGuard/actions/workflows/test.yml)
+
 Reproduce a timezone-sensitive billing failure, isolate the change and test it before a human reviews it. The sample bills on UTC calendar days. A local date getter can silently bill the previous or next day.
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.

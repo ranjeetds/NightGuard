@@ -130,7 +130,7 @@ if (
 )
   console.log("Already finished");
 else {
-  const result = checkpoint
+  checkpoint
     ? await runner.resume(
         flow,
         { input: checkpoint.state.input },
@@ -138,6 +138,6 @@ else {
       )
     : await runner.run(flow, { input: { target: "billing" } });
   if (!existsSync(file("morning.md")))
-    throw Error(JSON.stringify(result).slice(-800));
+    throw Error("Workflow ended without a report. Check the local run log.");
 }
-console.log(readFileSync(file("morning.md"), "utf8"));
+console.log("Review morning.md in the run directory.");
