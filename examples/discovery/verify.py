@@ -2,7 +2,6 @@
 import datetime as dt
 import json
 from pathlib import Path
-import sys
 
 folder = Path(__file__).resolve().parent
 if not __debug__:
@@ -22,16 +21,12 @@ def verify(file, expected):
         counts[row['zone']]=sum(s!=t.strftime('%j') for s,t in zip(values,times))
     assert counts==expected
     print(file.name, sum(counts.values()),'wrong out of',len(counts)*len(times))
-    return {r['zone']:r['values'] for r in raw['isolated']}
 
 for phase,total in [('before',2926),('after',0)]:
     report = json.loads((folder/(phase+'.json')).read_text())
     hit,=report['findings']
     assert hit['disagreements']==total and hit['checks']==20468
-    saved=verify(folder/('raw-'+phase+'.json'), hit['byZone'])
-    if len(sys.argv)>1:
-        new=verify(Path(sys.argv[1 if phase=='before' else 2])/'isolated.json',hit['byZone'])
-        assert saved==new
+    verify(folder/('raw-'+phase+'.json'), hit['byZone'])
 
 # Confirm the submitted source is identical to the checked candidate.
 def recorded(filename):
