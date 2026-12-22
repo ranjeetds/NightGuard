@@ -1,0 +1,43 @@
+diff --git a/boundaries.cjs b/boundaries.cjs
+new file mode 100644
+index 0000000..fa777af
+--- /dev/null
++++ b/boundaries.cjs
+@@ -0,0 +1,10 @@
++const assert = require("node:assert/strict");
++const utc = require("./strftime.js").utc();
++for (const [iso, ordinal] of [
++  ["2024-01-01T00:00:00Z", "001"],
++  ["2024-02-29T00:00:00Z", "060"],
++  ["2024-03-10T00:15:00Z", "070"],
++  ["2024-03-11T00:15:00Z", "071"],
++  ["2024-12-31T23:59:59Z", "366"],
++])
++  assert.equal(utc("%j", new Date(iso)), ordinal, iso);
+diff --git a/strftime.js b/strftime.js
+index de354eb..f76d375 100644
+--- a/strftime.js
++++ b/strftime.js
+@@ -554,8 +554,7 @@
+                         // '000'
+                         // case 'j':
+                         case 106:
+-                            var y = new Date(date.getFullYear(), 0, 1);
+-                            var day = Math.ceil((date.getTime() - y.getTime()) / (1000 * 60 * 60 * 24));
++                            var day = calendarOrdinal(date.getFullYear(), date.getMonth(), date.getDate());
+                             resultString += padTill3(day);
+                             break;
+ 
+@@ -756,6 +755,12 @@
+         return paddingChar + numberToPad;
+     }
+ 
++    function calendarOrdinal(year, month, day) {
++        var current = new Date(0).setUTCFullYear(year, month, day);
++        var start = new Date(0).setUTCFullYear(year, 0, 1);
++        return (current - start) / 86400000 + 1;
++    }
++
+     function padTill3(numberToPad) {
+         if (numberToPad > 99) {
+             return numberToPad;

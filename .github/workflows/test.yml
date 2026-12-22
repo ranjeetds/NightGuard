@@ -17,3 +17,5 @@ jobs:
       - run: npm test
       - name: Verify the recorded UTC day numbers
         run: python3 examples/discovery/verify.py
+      - name: Replay the formatter repair on the pinned open source checkout
+        run: node formatter-repair.mjs --verify
