@@ -1,0 +1,5 @@
+{
+  "rule": "javascript:S2871",
+  "issue": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "comparator": "(a, b) => a.localeCompare(b)"
+}

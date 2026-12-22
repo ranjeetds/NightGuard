@@ -1,0 +1,29 @@
+{
+  "base": "42bff9db3054b121ff8df699d54f0ead8317cded",
+  "upstream": "f2d5290d284379c5266543a1dc37ec5de6fd428c",
+  "revision": "ee2995cbc65bc5876aa5ab73830e3c1c3942f423",
+  "original": {
+    "checks": 20468,
+    "wrong": 2926,
+    "observations": "611867aff1af6af9777f1cd8394f4e4616516a0a884deed049be3dd1fddcdca3"
+  },
+  "example": {
+    "zone": "America/Los_Angeles",
+    "iso": "2024-03-11T00:15:00.000Z",
+    "wanted": "071",
+    "actual": "070"
+  },
+  "edit": {
+    "current": "new Date(0).setUTCFullYear(year, month, day)",
+    "start": "new Date(0).setUTCFullYear(year, 0, 1)",
+    "ordinal": "(current - start) / 86400000 + 1"
+  },
+  "corrected": {
+    "checks": 20468,
+    "wrong": 0,
+    "observations": "10a1fd4ac88e44f08637ac3538a7b70c046500b685586080a34f5e359951d94d",
+    "source": "ee2cff557309e7d9640fc5dc4dd9c65a192f8bc94a32c4bdcdf09811b86f9538",
+    "extraChecks": 70,
+    "projectSuites": 2
+  }
+}
