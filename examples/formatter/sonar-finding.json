@@ -1,0 +1,9 @@
+{
+  "status": "OPEN",
+  "rule": "javascript:S2871",
+  "component": "ranjeetds_NightGuard:lib/ordinal.mjs",
+  "key": "AaKemYFPbB58wrwPBJOs",
+  "pullRequest": "5",
+  "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "line": 65
+}

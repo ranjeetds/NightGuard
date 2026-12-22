@@ -11,12 +11,9 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { defaultScope } from "./lib/repair-lab.mjs";
-import {
-  forRepo,
-  baseline,
-  publishChange,
-  verifyPR,
-} from "./lib/repair-github.mjs";
+import { forRepo, baseline, publishChange } from "./lib/repair-github.mjs";
+import { recover } from "./lib/gate-recovery.mjs";
+import { services } from "./lib/gate-services.mjs";
 import { tirion, pipeline } from "./lib/workflow.mjs";
 import {
   decode,
@@ -60,6 +57,8 @@ const artifacts = ["result.json", "candidate.patch", "ordinal.cjs"];
 const files = [
   "formatter-repair.mjs",
   "lib/repair-github.mjs",
+  "lib/gate-recovery.mjs",
+  "lib/gate-services.mjs",
   "lib/ordinal.mjs",
   "lib/formatter-run.mjs",
   "ordinal.test.mjs",
@@ -142,7 +141,14 @@ if (publish) {
     return proof.pr;
   };
   jobs.checks = async () => {
-    proof.checks = await verifyPR(api, base, proof.pr, record);
+    proof.checks = await recover({
+      api,
+      base,
+      ticket: proof.pr,
+      record,
+      proof,
+      services: services(api),
+    });
     return proof.checks;
   };
 }

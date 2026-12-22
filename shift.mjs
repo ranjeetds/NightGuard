@@ -86,7 +86,7 @@ export function billingDay(iso) {
 }
 `;
 
-function boundaries(i) {
+export function boundaries(i) {
   const dst = new Date(Date.UTC(2026 + i, i % 2 ? 10 : 2, i % 2 ? 1 : 8, i % 2 ? 6 : 7));
   dst.setUTCDate(dst.getUTCDate() + (7 - dst.getUTCDay()) % 7);
   return { leap: `${2024 + 4 * i}-02-29T00:00:00Z`,
