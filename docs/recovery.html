@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="NightGuard checks UTC billing across time zones. Inspect sample invoices and the real SonarQube recovery on PR #8."
+    />
+    <title>NightGuard · Gate recovery</title>
+    <link rel="icon" href="moon.svg" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="logo" href="index.html"
+          ><strong><i></i>NightGuard</strong></a
+        >
+        <nav>
+          <a href="index.html">Morning report</a
+          ><a href="recovery.html" aria-current="page">Gate recovery</a>
+        </nav>
+        <a class="github" href="https://github.com/ranjeetds/NightGuard"
+          >GitHub ↗</a
+        >
+      </header>
+      <section class="hero">
+        <span class="flag Passed">Review ready</span
+        ><span class="stamp"
+          >Controlled regression ·
+          <a href="https://github.com/ranjeetds/NightGuard/pull/8"
+            >PR #8 ↗</a
+          ></span
+        >
+        <h1>From hold to review.</h1>
+        <p>
+          We restored the warning from
+          <a href="https://github.com/ranjeetds/NightGuard/pull/5">PR #5</a> on
+          a real draft. Omega found the failure, asked Tirion for a correction
+          and waited for fresh checks on the new commit.
+        </p>
+      </section>
+      <section class="proof">
+        <div class="diffhead">
+          <span>lib/ordinal.mjs · line 66</span><b>SonarQube · S2871</b>
+        </div>
+        <pre class="old">−  Object.keys(reply).sort()</pre>
+        <pre class="new">
++  Object.keys(reply).sort((a, b) =&gt; a.localeCompare(b))</pre
+        >
+        <div class="revs">
+          <a
+            href="https://github.com/ranjeetds/NightGuard/commit/6566fe96180bfbc4e79a27f5e889d8a44c666e2d"
+            >6566fe9 · HOLD</a
+          >
+          <hr />
+          <a
+            href="https://github.com/ranjeetds/NightGuard/compare/6566fe96180bfbc4e79a27f5e889d8a44c666e2d...9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1"
+            >1 line changed ↗</a
+          >
+          <hr />
+          <a
+            href="https://github.com/ranjeetds/NightGuard/commit/9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1"
+            >9acaa90 · REVIEW</a
+          >
+        </div>
+      </section>
+      <dl class="stats stats2">
+        <div>
+          <dt>Elapsed</dt>
+          <dd>114 s</dd>
+          <small>Including CI waits</small>
+        </div>
+        <div>
+          <dt>Tirion calls</dt>
+          <dd>1</dd>
+          <small>One bounded edit</small>
+        </div>
+        <div>
+          <dt>Required checks</dt>
+          <dd>2 / 2</dd>
+          <small>CI and SonarQube</small>
+        </div>
+        <div>
+          <dt>Auto-merges</dt>
+          <dd>0</dd>
+          <small>Draft held for review</small>
+        </div>
+      </dl>
+      <section class="cards">
+        <article>
+          <small>22 Dec 2026 · IST</small>
+          <h2>Workflow timeline</h2>
+          <ol>
+            <li>
+              <time>23:04:34</time>
+              <div>
+                <strong>Omega held the draft</strong>
+                <p>
+                  Both test jobs passed. The SonarQube app rejected the implicit
+                  sort.
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>23:04:37</time>
+              <div>
+                <strong>Omega matched the finding</strong>
+                <p>
+                  The GitHub annotation and SonarQube issue agreed on the rule,
+                  path and line.
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>23:04:42</time>
+              <div>
+                <strong>Tirion supplied a comparator</strong>
+                <p>
+                  NightGuard accepted only an ascending comparison of lowercase
+                  key names.
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>23:04:48</time>
+              <div>
+                <strong>Omega updated the draft</strong>
+                <p>
+                  GitHub accepted the one-line change against the expected head.
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>23:05:41</time>
+              <div>
+                <strong>Both required checks passed</strong>
+                <p>
+                  Omega returned REVIEW. A person still decides whether to
+                  merge.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </article>
+        <aside>
+          <small>Verification</small>
+          <h3>Inspect the evidence</h3>
+          <p>
+            The correction restored the validator to its original state. The
+            strftime patch stayed identical. Only the new regression test
+            remained in the draft.
+          </p>
+          <div class="refs">
+            <p>
+              <a
+                href="https://github.com/ranjeetds/NightGuard/commit/6566fe96180bfbc4e79a27f5e889d8a44c666e2d"
+                >Failed gate · 6566fe9 ↗</a
+              >
+              &nbsp;
+              <a
+                href="https://github.com/ranjeetds/NightGuard/actions/runs/51124375333/job/157878113946"
+                >CI run ↗</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://github.com/ranjeetds/NightGuard/commit/9acaa9097bbadc7cba0d2dfc8f4cc903cb6dd5b1"
+                >Passed gate · 9acaa90 ↗</a
+              >
+              &nbsp;
+              <a
+                href="https://github.com/ranjeetds/NightGuard/actions/runs/51124635970/job/157879040514"
+                >CI run ↗</a
+              >
+            </p>
+            <p><a href="gate.json">Recorded checks and steps ↗</a></p>
+            <p>
+              <a
+                href="https://github.com/ranjeetds/NightGuard/blob/e7a3104bc3596b304b393b012dbec256cfddbe66/lib/gate-recovery.mjs"
+                >Recovery workflow ↗</a
+              >
+            </p>
+          </div>
+          <p>
+            Other warnings, stale commits and failed tests require human
+            investigation.
+          </p>
+        </aside>
+      </section>
+      <a class="next" href="index.html"
+        ><span
+          ><b>Back to the morning report</b>Inspect the separate overnight
+          billing run.</span
+        ><em>View report →</em></a
+      >
+      <footer>
+        <span>NightGuard · Ranjeet Dhumal</span
+        ><a href="https://github.com/ranjeetds/NightGuard/blob/main/NOTICE"
+          >Attribution</a
+        ><a href="https://github.com/ranjeetds/NightGuard/blob/main/LICENSE"
+          >Apache 2.0</a
+        ><a href="https://github.com/ranjeetds/NightGuard">Source ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
