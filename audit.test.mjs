@@ -133,3 +133,19 @@ test("handoff refuses traversal and symlinked run directories", async () => {
     rmdirSync(temp);
   }
 });
+
+test("replay the published billing audit without credentials", async () => {
+  const { readFileSync } = await import("node:fs");
+  const data = JSON.parse(readFileSync("examples/evidence/audit.json", "utf8"));
+  const records = dates(readFileSync("examples/periods.txt", "utf8"));
+  const billing = readFileSync("sample/billing.mjs", "utf8");
+  const getter = projection(billing, data.line);
+  assert.equal(data.records, records.length);
+  assert.equal(getter.name, data.getter);
+  const zones = data.rows.map(row => row.zone);
+  assert.equal(new Set(zones).size, 6);
+  const rows = measure(records, zones, getter.name, data.replacement);
+  assert.deepEqual(rows, data.rows);
+  assert.equal(rows.reduce((sum, row) => sum + row.mismatches, 0), 12);
+  assert.ok(rows.every(row => row.failures === 0));
+});
