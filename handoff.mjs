@@ -1,3 +1,5 @@
+import { runFolder } from "./lib/paths.mjs";
+import { constants, openSync, closeSync, renameSync } from "node:fs";
 import { pipeline, sonarGate, tirion } from "./lib/workflow.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -5,8 +7,15 @@ import assert from "node:assert/strict";
 
 const name = process.argv[2];
 assert.match(name || "", /^[a-zA-Z0-9_-]+$/);
-const dir = "runs/" + name + "/";
-const read = (file) => readFileSync(file, "utf8");
+const dir = runFolder(name) + "/";
+function read(file) {
+  const fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    return readFileSync(fd, "utf8");
+  } finally {
+    closeSync(fd);
+  }
+}
 const state = JSON.parse(read(dir + "shift.json"));
 const proof = {
   run: name,
@@ -40,12 +49,16 @@ const jobs = {
         ),
     );
     proof.checks = state.final.length;
-    proof.revision = execFileSync("git", ["rev-parse", "HEAD"], {
+    proof.revision = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
       encoding: "utf8",
     }).trim();
-    const source = execFileSync("git", ["show", "HEAD:sample/billing.mjs"], {
-      encoding: "utf8",
-    });
+    const source = execFileSync(
+      "/usr/bin/git",
+      ["show", "HEAD:sample/billing.mjs"],
+      {
+        encoding: "utf8",
+      },
+    );
     assert.ok(source === read(dir + "original.mjs"));
     assert.ok(
       read(dir + "billing.mjs") ===
@@ -75,6 +88,11 @@ try {
   );
   proof.verdict = "REVIEW";
 } finally {
-  writeFileSync(dir + "handoff.json", JSON.stringify(proof, null, 2));
+  const temp = dir + "handoff." + process.pid + ".tmp";
+  writeFileSync(temp, JSON.stringify(proof, null, 2), {
+    flag: "wx",
+    mode: 0o600,
+  });
+  renameSync(temp, dir + "handoff.json");
   console.log(proof.verdict);
 }

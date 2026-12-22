@@ -22,7 +22,7 @@ const zones = custom.length
     ];
 assert.ok(zones.length <= 32);
 const git = (...args) =>
-  execFileSync("git", args, { cwd: dirname(resolve(file)), encoding: "utf8" });
+  execFileSync("/usr/bin/git", args, { cwd: dirname(resolve(file)), encoding: "utf8" });
 const path = relative(
   git("rev-parse", "--show-toplevel").trim(),
   resolve(file),
@@ -78,7 +78,7 @@ const jobs = {
       proof.replacement +
       source.slice(target.end);
     const patch = spawnSync(
-      "diff",
+      "/usr/bin/diff",
       ["-u", "-L", "a/" + path, "-L", "b/" + path, resolve(file), "-"],
       { input: candidate, encoding: "utf8" },
     );

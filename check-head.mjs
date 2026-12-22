@@ -1,14 +1,15 @@
+import { installed } from "./lib/paths.mjs";
 import { execFileSync } from "node:child_process";
 import { pipeline } from "./lib/workflow.mjs";
 import { requireChecks } from "./lib/checks.mjs";
-const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+const sha = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const jobs = {
   github() {
     const data = JSON.parse(
       execFileSync(
-        "gh",
+        installed("gh"),
         [
           "api",
           "repos/ranjeetds/NightGuard/commits/" +

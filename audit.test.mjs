@@ -115,3 +115,21 @@ test("exact-head checks reject spoofed app ids, missing results and stale approv
       requireChecks(sha, [{ ...runs[0], ...change }, runs[1]]),
     );
 });
+
+test("handoff refuses traversal and symlinked run directories", async () => {
+  const { runFolder } = await import("./lib/paths.mjs");
+  const { mkdirSync, mkdtempSync, symlinkSync, unlinkSync, rmdirSync } =
+    await import("node:fs");
+  mkdirSync("runs", { recursive: true });
+  const temp = mkdtempSync("runs/path-");
+  const link = temp + "-link";
+  symlinkSync("..", link);
+  try {
+    assert.throws(() => runFolder("../sample"));
+    assert.throws(() => runFolder(link.slice(5)));
+    assert.ok(runFolder(temp.slice(5)).endsWith(temp));
+  } finally {
+    unlinkSync(link);
+    rmdirSync(temp);
+  }
+});
