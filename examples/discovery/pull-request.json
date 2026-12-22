@@ -1,0 +1,22 @@
+{
+  "baseRefOid": "f2d5290d284379c5266543a1dc37ec5de6fd428c",
+  "createdAt": "2026-12-22T14:55:40Z",
+  "files": [
+    {
+      "path": "strftime.js",
+      "additions": 6,
+      "deletions": 2
+    },
+    {
+      "path": "test.js",
+      "additions": 10,
+      "deletions": 0
+    }
+  ],
+  "headRefOid": "5d35d58e35e68d930c917ccec178887de47c560d",
+  "isDraft": true,
+  "number": 92,
+  "state": "OPEN",
+  "title": "Fix %j at midnight and across daylight saving changes",
+  "url": "https://github.com/samsonjs/strftime/pull/92"
+}

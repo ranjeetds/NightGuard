@@ -7,6 +7,21 @@ Reproduce a timezone-sensitive billing failure, isolate the change and test it b
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.
 
+## Discover formatter errors from a checkout
+
+The discovery command [found an unfixed UTC day-of-year error](examples/discovery/README.md) in strftime 0.10.3. March 10 and 11, 2024 both returned day 70 on a Los Angeles host. The fix in [upstream PR #92](https://github.com/samsonjs/strftime/pull/92) reduced the discrepancy count from 2,926 to zero in 20,468 UTC day checks on the submitted revision. [Inspect the evidence](examples/discovery/) or run the independent check below.
+
+```sh
+npm ci --ignore-scripts
+python3 examples/discovery/verify.py
+node discover.mjs /path/to/trusted/formatter-checkout
+bash examples/discovery/reproduce.sh
+```
+
+Give discovery one or more clean Git checkouts. It probes common strftime-style JavaScript APIs and records the package revision, source hashes, clock calibration, zone results and isolated failures in runs/. Omega coordinates discovery and verification. No model credentials, per-project adapter, file name, target line or preselected directive are required. The script never applies a fix.
+
+This mode imports target JavaScript. Use reviewed projects in an isolated environment. Each zone gets a separate process, a limited environment, a timeout and Node file permissions. The macOS runner also restricts network access, subprocesses and file writes. These limits do not make arbitrary code safe. A result covers only the supported directives and instants examined. An incomplete scan or an ambiguous clock needs review. The original static audit below remains available for private code that should never be executed.
+
 ## Run locally
 
 Use Node 22 on macOS or Linux. Run these commands from this directory.

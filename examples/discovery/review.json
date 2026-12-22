@@ -1,0 +1,31 @@
+{
+  "scope": "Published NightGuard base at the time of the Tirion review. This earlier scan does not cover the discovery branch or strftime.",
+  "steps": [
+    {
+      "step": "baseline",
+      "status": "started",
+      "time": "2026-12-22T14:42:50.916Z"
+    },
+    {
+      "step": "baseline",
+      "status": "passed",
+      "time": "2026-12-22T14:42:51.382Z"
+    },
+    {
+      "step": "review",
+      "status": "started",
+      "time": "2026-12-22T14:42:51.383Z"
+    },
+    {
+      "step": "review",
+      "status": "passed",
+      "time": "2026-12-22T14:43:03.992Z"
+    }
+  ],
+  "gate": {
+    "revision": "ce3d7a710f0db8336fb8e860ac0028f6db64b0d2",
+    "analysis": "b88dd2d9-36c0-4e0c-b2c4-f66c7c5dd39a",
+    "status": "OK"
+  },
+  "diagnosis": "Local elapsed milliseconds reflect DST offset changes rather than calendar days. Math.ceil also produces incorrect results at midnight. Use the shifted date's local calendar fields to construct UTC midnights, avoiding Date.UTC's special handling of years 0..99."
+}

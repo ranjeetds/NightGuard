@@ -1,0 +1,81 @@
+{
+  "main": {
+    "sha256": "6f4f914014b9dad13e76fc161d6d3e5dfeff7e92d17ad411f09e7db962435dce",
+    "tests": {
+      "America/Vancouver": {
+        "exit": 1,
+        "error": "AssertionError [ERR_ASSERTION]: strftime(\"%c\", Tue Jun 07 2011 11:51:45 GMT-0700 (Pacific Daylight Time)) is \"Tue 07 Jun 2011 11:51:45 AM Pacific Daylight Time\", expected \"Tue 07 Jun 2011 11:51:45 AM Pacific Daylight Saving Time\""
+      },
+      "Europe/Amsterdam": {
+        "exit": 0,
+        "error": null
+      }
+    },
+    "samples": {
+      "UTC": {
+        "2024-01-01T00:00:00Z": "000",
+        "2024-02-29T00:00:00Z": "059",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "071",
+        "2024-12-31T00:00:00Z": "365"
+      },
+      "America/Los_Angeles": {
+        "2024-01-01T00:00:00Z": "000",
+        "2024-02-29T00:00:00Z": "059",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "070",
+        "2024-12-31T00:00:00Z": "365"
+      }
+    }
+  },
+  "npm": {
+    "sha256": "6f4f914014b9dad13e76fc161d6d3e5dfeff7e92d17ad411f09e7db962435dce",
+    "tests": {},
+    "samples": {
+      "UTC": {
+        "2024-01-01T00:00:00Z": "000",
+        "2024-02-29T00:00:00Z": "059",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "071",
+        "2024-12-31T00:00:00Z": "365"
+      },
+      "America/Los_Angeles": {
+        "2024-01-01T00:00:00Z": "000",
+        "2024-02-29T00:00:00Z": "059",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "070",
+        "2024-12-31T00:00:00Z": "365"
+      }
+    },
+    "version": "0.10.3"
+  },
+  "candidate": {
+    "sha256": "16aa14da2f673d5d7faab421747259a93716b5339ea0ab222c1b652bf349398e",
+    "tests": {
+      "America/Vancouver": {
+        "exit": 1,
+        "error": "AssertionError [ERR_ASSERTION]: strftime(\"%c\", Tue Jun 07 2011 11:51:45 GMT-0700 (Pacific Daylight Time)) is \"Tue 07 Jun 2011 11:51:45 AM Pacific Daylight Time\", expected \"Tue 07 Jun 2011 11:51:45 AM Pacific Daylight Saving Time\""
+      },
+      "Europe/Amsterdam": {
+        "exit": 0,
+        "error": null
+      }
+    },
+    "samples": {
+      "UTC": {
+        "2024-01-01T00:00:00Z": "001",
+        "2024-02-29T00:00:00Z": "060",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "071",
+        "2024-12-31T00:00:00Z": "366"
+      },
+      "America/Los_Angeles": {
+        "2024-01-01T00:00:00Z": "001",
+        "2024-02-29T00:00:00Z": "060",
+        "2024-03-10T00:15:00Z": "070",
+        "2024-03-11T00:15:00Z": "071",
+        "2024-12-31T00:00:00Z": "366"
+      }
+    }
+  }
+}
