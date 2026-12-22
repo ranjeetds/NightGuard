@@ -8,7 +8,13 @@ import {
   pending,
   protection,
 } from "./lib/repair-github.mjs";
-import { measureLedger, target, regression } from "./lib/repair-lab.mjs";
+import {
+  measureProjection,
+  target,
+  regression,
+  scope,
+  regressionCode,
+} from "./lib/repair-lab.mjs";
 import { dates } from "./lib/dates.mjs";
 import { required } from "./lib/checks.mjs";
 
@@ -77,14 +83,14 @@ test("the real module changes month in 11 of 36 host cases and the repair passes
   const inputs = dates(readFileSync("examples/periods.txt", "utf8")).map((d) =>
     d.toISOString(),
   );
-  assert.deepEqual(measureLedger(ledger, inputs), {
+  assert.deepEqual(measureProjection(ledger, inputs), {
     checks: 36,
     wrong: 11,
     first: observation,
   });
   const fixed = requestFix(ledger, observation, () => JSON.stringify(result));
-  assert.equal(measureLedger(fixed.source, inputs, true).wrong, 0);
-  assert.throws(() => measureLedger(fixed.source + "run()", inputs, true));
+  assert.equal(measureProjection(fixed.source, inputs, true).wrong, 0);
+  assert.throws(() => measureProjection(fixed.source + "run()", inputs, true));
 });
 
 test("retries reuse only the same branch, parent, tree and PR", () => {
@@ -219,4 +225,43 @@ test("recorded review and checkpoint replay refer to the same gated repair", () 
       ["passed", "REVIEW"],
     );
   }
+});
+
+test("explicit targets support day and year exports without a custom adapter", () => {
+  mkdirSync("runs", { recursive: true });
+  const inputs = dates(readFileSync("examples/periods.txt", "utf8")).map((t) =>
+    t.toISOString(),
+  );
+  for (const suffix of ["Date", "FullYear"]) {
+    const spec = scope("org/project", "src/calendar.mjs");
+    const source =
+      "export function project(iso) { return new Date(iso).get" +
+      suffix +
+      "(); }";
+    const measurement = measureProjection(source, inputs, false, spec);
+    assert(measurement.wrong > 0);
+    const fixed = requestFix(source, measurement.first, () =>
+      JSON.stringify({ expression: "new Date(iso).getUTC" + suffix + "()" }),
+    );
+    const code = regressionCode(spec, projectionSource(fixed.source, true));
+    assert(
+      code.includes(
+        'import { project as periodIndex } from "./src/calendar.mjs"',
+      ),
+    );
+    assert.equal(measureProjection(fixed.source, inputs, true, spec).wrong, 0);
+  }
+});
+test("module selection excludes paths outside the repo and unsupported file types", () => {
+  for (const path of [
+    "../run.mjs",
+    "src/../../a.mjs",
+    "/tmp/a.mjs",
+    "foo.js",
+    ".github/run.mjs",
+    "a\n.mjs",
+    'bad".mjs',
+  ])
+    assert.throws(() => scope("org/project", path));
+  assert.throws(() => scope("org/../project", "test.mjs"));
 });

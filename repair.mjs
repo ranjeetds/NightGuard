@@ -13,10 +13,14 @@ import { pipeline, tirion } from "./lib/workflow.mjs";
 import { runFolder } from "./lib/paths.mjs";
 import { dates } from "./lib/dates.mjs";
 import { requestFix } from "./lib/repair-contract.mjs";
-import { measureLedger, target, regression } from "./lib/repair-lab.mjs";
-import { github, baseline, publish, verifyPR } from "./lib/repair-github.mjs";
+import { measureProjection, defaultScope, scope } from "./lib/repair-lab.mjs";
+import { forRepo, baseline, publish, verifyPR } from "./lib/repair-github.mjs";
 
 const args = process.argv.slice(2);
+const spec =
+  args[1] === "--target" ? scope(...args.splice(1, 3).slice(1)) : defaultScope;
+const github = forRepo(spec);
+const { path: target, test: regression } = spec;
 const resume =
   args.length === 4 &&
   args[2] === "--resume" &&
@@ -24,10 +28,12 @@ const resume =
 const live = (args.length === 2 || resume) && args[1] === "--publish";
 assert.ok(
   args[0] === "--utc" && (live || args.length === 1),
-  "Usage: node repair.mjs --utc [--publish [--resume RUN]]",
+  "Usage: node repair.mjs --utc [--target OWNER/REPO FILE] [--publish [--resume RUN]]",
 );
 const git = (...params) =>
-  execFileSync("/usr/bin/git", params, { encoding: "utf8" });
+  execFileSync("/usr/bin/git", ["--no-replace-objects", ...params], {
+    encoding: "utf8",
+  });
 // Only committed data from the protected branch can enter a public repair.
 const base = github("git/ref/heads/main").object.sha;
 assert.match(base, /^[a-f0-9]{40}$/);
@@ -38,6 +44,7 @@ function cachedEdit(name) {
   assert(
     previous.base === base &&
       previous.target === target &&
+      (previous.repo ?? defaultScope.repo) === spec.repo &&
       previous.mode === "draft" &&
       previous.edit?.after,
     "No matching repair checkpoint",
@@ -50,15 +57,25 @@ assert.equal(
   "",
   "Regression test already exists",
 );
-const source = git("show", base + ":" + target);
-const inputs = dates(git("show", base + ":examples/periods.txt")).map((d) =>
-  d.toISOString(),
+const entry = git("ls-tree", base, "--", target);
+assert(
+  entry.startsWith("100644 blob ") && entry.trim().endsWith("\t" + target),
+  "Expected a regular tracked module at repository root or below",
 );
+const source = git("show", base + ":" + target);
+assert(
+  !source.includes("\uFFFD") && source.length < 64000,
+  "Expected a small UTF-8 module",
+);
+const inputs = dates(
+  readFileSync(new URL("./examples/periods.txt", import.meta.url), "utf8"),
+).map((d) => d.toISOString());
 mkdirSync("runs", { recursive: true });
 assert(lstatSync("runs").isDirectory());
 const dir = mkdtempSync("runs/repair-");
 const proof = {
   target,
+  repo: spec.repo,
   base,
   resumedFrom: resume ? args[3] : undefined,
   mode: live ? "draft" : "local",
@@ -77,7 +94,7 @@ function record(step, status) {
 let candidate;
 const jobs = {
   reproduce() {
-    proof.original = measureLedger(source, inputs);
+    proof.original = measureProjection(source, inputs, false, spec);
     assert(proof.original.wrong > 0, "No failing observation");
     return proof.original;
   },
@@ -100,10 +117,10 @@ const jobs = {
     return proof.edit;
   },
   testCandidate() {
-    proof.corrected = measureLedger(candidate, inputs, true);
+    proof.corrected = measureProjection(candidate, inputs, true, spec);
     assert.equal(proof.corrected.wrong, 0);
     assert.equal(proof.corrected.checks, proof.original.checks);
-    save("ledger.mjs", candidate);
+    save("candidate.mjs", candidate);
     return proof.corrected;
   },
 };
@@ -126,14 +143,14 @@ try {
   record("result", proof.verdict);
   const action =
     proof.verdict === "REVIEW"
-      ? "Confirm the ledger contract before merging."
+      ? "Confirm the UTC contract before merging."
       : proof.verdict === "LOCAL"
         ? "Local checks passed. No PR was requested."
         : "Inspect the failure at " + last + " before retrying.";
   save(
     "morning.md",
     [
-      "# " + proof.verdict + " · UTC ledger",
+      "# " + proof.verdict + " · " + target,
       "",
       action,
       "",

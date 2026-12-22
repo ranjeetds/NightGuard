@@ -1,0 +1,79 @@
+{
+  "target": "sample/billing.mjs",
+  "repo": "ranjeetds/NightGuard",
+  "base": "9876fa99cdb4d358636bcbf2128095bd2c7f707c",
+  "mode": "local",
+  "verdict": "LOCAL",
+  "steps": [
+    {
+      "time": "2026-12-22T15:35:36.006Z",
+      "step": "reproduce",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:35:36.264Z",
+      "step": "reproduce",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:35:36.271Z",
+      "step": "baseGate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:35:38.561Z",
+      "step": "baseGate",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:35:38.567Z",
+      "step": "tirionRepair",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:35:42.817Z",
+      "step": "tirionRepair",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:35:42.823Z",
+      "step": "testCandidate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-22T15:35:43.162Z",
+      "step": "testCandidate",
+      "status": "passed"
+    },
+    {
+      "time": "2026-12-22T15:35:43.173Z",
+      "step": "result",
+      "status": "LOCAL"
+    }
+  ],
+  "original": {
+    "checks": 36,
+    "wrong": 12,
+    "first": {
+      "zone": "America/Los_Angeles",
+      "actual": 31,
+      "expected": 1
+    }
+  },
+  "policy": {
+    "id": 30229514,
+    "strict": true,
+    "checks": [
+      "SonarCloud Code Analysis",
+      "offline"
+    ]
+  },
+  "edit": {
+    "before": "new Date(iso).getDate()",
+    "after": "new Date(iso).getUTCDate()"
+  },
+  "corrected": {
+    "checks": 36,
+    "wrong": 0
+  }
+}

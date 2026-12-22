@@ -24,7 +24,7 @@ Compare `isolated.json` in the new run directory with `examples/discovery/raw-af
 
 ## Separate gate replay for NightGuard
 
-[Recorded check results](omega-replay.json) come from replaying the published Omega workflow against the GitHub checks on two revisions of [NightGuard PR #2](https://github.com/ranjeetds/NightGuard/pull/2).
+[Recorded check results](../gate-replay.json) come from replaying the published Omega workflow against the GitHub checks on two revisions of [NightGuard PR #2](https://github.com/ranjeetds/NightGuard/pull/2).
 
 | Revision | Tests | SonarQube | Omega |
 | --- | --- | --- | --- |

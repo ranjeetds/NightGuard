@@ -13,7 +13,7 @@ Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reprod
 
 [Run trace](examples/repair/review.json) · [Morning decision](examples/repair/morning.md) · [Resume trace](examples/repair/resume.json) · [Active main rules](https://github.com/ranjeetds/NightGuard/rules/30229514) · [Failed and corrected revisions](examples/repair/gate-replay.json)
 
-This is a separate run on the monthly ledger example, independent of the overnight billing shift. The earlier [strftime fix and follow-up](examples/repair/upstream/) used a manually applied patch. The automated publisher is deliberately scoped to the ledger example in this repository.
+This is a separate run on the monthly ledger example, independent of the overnight billing shift. The earlier [strftime fix and follow-up](examples/repair/upstream/) used a manually applied patch. The default publisher targets the monthly ledger. A [second live run](examples/repair/day.json) selected the billing module and reduced 12 incorrect day numbers to zero in local mode.
 
 ### Reproduce locally
 
@@ -35,6 +35,18 @@ node repair.mjs --utc --publish
 - The runner reads the committed `examples/ledger.mjs` and six synthetic inputs from protected main. It rejects modules outside the single-function contract. It sends Tirion the expression and a numeric mismatch with its zone. Only the exact matching UTC expression can enter the isolated test directory.
 - With publishing enabled, Omega creates a branch with the correction and regression test. It checks the parent and tree before opening a draft. It never force-pushes, approves or merges. The active ruleset requires both `offline` and `SonarCloud Code Analysis` from the expected apps. Unavailable, stale, pending or failed results cannot produce REVIEW.
 - Inspect `review.json` and `morning.md` in the printed run directory. To retry after a saved edit, run `node repair.mjs --utc --publish --resume RUN` with its folder name, for example `repair-5zYPQZ` if that directory is present locally. This restores and revalidates the edit, retests it and reuses a matching branch and PR. Before a checkpoint exists an interrupted model call may repeat. A different base, conflicting branch or closed PR requires human review. Once the example is fixed, the live reproduction stops. The offline tests remain reproducible.
+
+### Use a different module
+
+From the root of a trusted GitHub checkout, use the absolute path to NightGuard’s runner and explicitly select the repository and module. The command reads the selected repository’s current main revision from local Git. Fetch it first. Worktree changes are ignored. This example keeps the output local.
+
+```sh
+node /path/to/NightGuard/repair.mjs --utc --target OWNER/REPO src/period.mjs
+```
+
+The module must be a tracked, regular UTF-8 `.mjs` file containing a single named function export taking `iso` and returning a direct day, month or year getter on `new Date(iso)`. For example, `export function year(iso) { return new Date(iso).getFullYear(); }`. Use this only where the business contract requires UTC. NightGuard checks the same six synthetic timestamps and six host zones, then generates a New Year regression test for the selected function.
+
+The selected project must have protected `main` with strict, app-bound SonarCloud and `offline` checks and no bypass. Confirm your CI runs root `*.test.mjs` files. Add `--publish` only to open or reuse a draft in the named repository. For other projects use the local static audit below.
 
 ## Discover formatter errors from a checkout
 
