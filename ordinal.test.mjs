@@ -19,3 +19,11 @@ test("the formatter repair accepts only a calendar-day calculation", () => {
   }
   assert.throws(() => locate("unreviewed file", {}));
 });
+
+test("formatter replies accept unordered keys and reject missing fields", () => {
+  const { ordinal, start, current } = edit;
+  assert.deepEqual(decode(JSON.stringify({ ordinal, start, current })), edit);
+  for (const partial of [{ ordinal, start }, { current, start }, { current, ordinal }]) {
+    assert.throws(() => decode(JSON.stringify(partial)));
+  }
+});
