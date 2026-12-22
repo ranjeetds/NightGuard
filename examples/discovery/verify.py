@@ -1,6 +1,7 @@
 """Check every recorded UTC day number independently with the Python calendar."""
 import datetime as dt
 import json
+from hashlib import sha256
 from pathlib import Path
 
 folder = Path(__file__).resolve().parent
@@ -40,3 +41,12 @@ assert submitted['target']['hashes']==recorded('after.json')['target']['hashes']
 assert submitted['findings']==recorded('after.json')['findings']
 assert not submitted['errors']
 print('Verified PR',pr['number'],pr['headRefOid'])
+
+# Keep the replay tied to its actual source, even in a GitHub source archive.
+root = folder.parents[1]
+probes = ('discover.mjs', 'lib/calendar.mjs', 'lib/format-worker.mjs',
+          'lib/detection.mjs', 'lib/dates.mjs', 'lib/workflow.mjs')
+digests = {name: sha256((root / name).read_bytes()).hexdigest() for name in probes}
+for snapshot in ('before.json', 'after.json', 'submitted.json'):
+    assert recorded(snapshot)['probeHashes'] == digests, snapshot
+print('Verified the six probe source files against all three runs')

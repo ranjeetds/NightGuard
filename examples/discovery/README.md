@@ -28,7 +28,7 @@ python3 examples/discovery/verify.py
 bash examples/discovery/reproduce.sh
 ```
 
-The first command checks the saved outputs offline with Python's independent calendar implementation. The second fetches the pinned revision, runs the discovery CLI with only the checkout path, applies the reviewed patch in a second isolated clone, rechecks the reported directive and compares every observed value against the saved evidence. It uses temporary directories under runs/ and leaves them available for inspection. Review source code before running unfamiliar repositories.
+The first command checks the saved outputs offline with Python's independent calendar implementation. It also verifies the six source files against the hashes recorded during discovery, local verification and the submitted PR recheck. The second fetches the pinned revision, runs the discovery CLI with only the checkout path, applies the reviewed patch in a second isolated clone, rechecks the reported directive and compares every observed value against the saved evidence. It uses temporary directories under runs/ and leaves them available for inspection. Review source code before running unfamiliar repositories.
 
 ## What the counts mean
 
