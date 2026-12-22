@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { pipeline, tirion } from "./lib/workflow.mjs";
 import { runFolder } from "./lib/paths.mjs";
 import { dates } from "./lib/dates.mjs";
-import { requestFix } from "./lib/repair-contract.mjs";
+import { requestFix, usesUTC } from "./lib/repair-contract.mjs";
 import { measureProjection, defaultScope, scope } from "./lib/repair-lab.mjs";
 import { forRepo, baseline, publish, verifyPR } from "./lib/repair-github.mjs";
 
@@ -52,11 +52,6 @@ function cachedEdit(name) {
   return previous.edit.after;
 }
 const cached = resume ? cachedEdit(args[3]) : undefined;
-assert.equal(
-  git("ls-tree", base, "--", regression),
-  "",
-  "Regression test already exists",
-);
 const entry = git("ls-tree", base, "--", target);
 assert(
   entry.startsWith("100644 blob ") && entry.trim().endsWith("\t" + target),
@@ -67,6 +62,13 @@ assert(
   !source.includes("\uFFFD") && source.length < 64000,
   "Expected a small UTF-8 module",
 );
+const clean = usesUTC(source);
+if (!clean)
+  assert.equal(
+    git("ls-tree", base, "--", regression),
+    "",
+    "Regression test already exists",
+  );
 const inputs = dates(
   readFileSync(new URL("./examples/periods.txt", import.meta.url), "utf8"),
 ).map((d) => d.toISOString());
@@ -94,7 +96,11 @@ function record(step, status) {
 let candidate;
 const jobs = {
   reproduce() {
-    proof.original = measureProjection(source, inputs, false, spec);
+    proof.original = measureProjection(source, inputs, clean, spec);
+    if (clean) {
+      assert.equal(proof.original.wrong, 0);
+      return proof.original;
+    }
     assert(proof.original.wrong > 0, "No failing observation");
     return proof.original;
   },
@@ -102,29 +108,32 @@ const jobs = {
     proof.policy = baseline(github, base);
     return proof.policy;
   },
-  [resume ? "restoreEdit" : "tirionRepair"]() {
-    const {
-      before,
-      after,
-      source: fixed,
-    } = requestFix(
-      source,
-      proof.original.first,
-      resume ? () => JSON.stringify({ expression: cached }) : tirion,
-    );
-    proof.edit = { before, after };
-    candidate = fixed;
-    return proof.edit;
-  },
-  testCandidate() {
-    proof.corrected = measureProjection(candidate, inputs, true, spec);
-    assert.equal(proof.corrected.wrong, 0);
-    assert.equal(proof.corrected.checks, proof.original.checks);
-    save("candidate.mjs", candidate);
-    return proof.corrected;
-  },
 };
-if (live) {
+if (!clean)
+  Object.assign(jobs, {
+    [resume ? "restoreEdit" : "tirionRepair"]() {
+      const {
+        before,
+        after,
+        source: fixed,
+      } = requestFix(
+        source,
+        proof.original.first,
+        resume ? () => JSON.stringify({ expression: cached }) : tirion,
+      );
+      proof.edit = { before, after };
+      candidate = fixed;
+      return proof.edit;
+    },
+    testCandidate() {
+      proof.corrected = measureProjection(candidate, inputs, true, spec);
+      assert.equal(proof.corrected.wrong, 0);
+      assert.equal(proof.corrected.checks, proof.original.checks);
+      save("candidate.mjs", candidate);
+      return proof.corrected;
+    },
+  });
+if (live && !clean) {
   jobs.draft = () => {
     proof.pr = publish(github, proof, candidate);
     return proof.pr;
@@ -137,16 +146,17 @@ if (live) {
 console.log(dir);
 try {
   await pipeline("repair-utc", jobs, record);
-  proof.verdict = live ? "REVIEW" : "LOCAL";
+  proof.verdict = clean ? "CLEAN" : live ? "REVIEW" : "LOCAL";
 } finally {
   const last = proof.steps.at(-1)?.step;
   record("result", proof.verdict);
-  const action =
-    proof.verdict === "REVIEW"
-      ? "Confirm the UTC contract before merging."
-      : proof.verdict === "LOCAL"
-        ? "Local checks passed. No PR was requested."
-        : "Inspect the failure at " + last + " before retrying.";
+  const action = {
+    REVIEW: "Confirm the UTC contract before merging.",
+    LOCAL: "Local checks passed. No PR was requested.",
+    CLEAN:
+      "The module already uses UTC and passed verification. No repair needed.",
+    HOLD: "Inspect the failure at " + last + " before retrying.",
+  }[proof.verdict];
   save(
     "morning.md",
     [
@@ -154,10 +164,11 @@ try {
       "",
       action,
       "",
-      proof.pr?.url ?? "No verified PR link",
-      proof.pr?.head ?? "",
+      ...(proof.pr ? [proof.pr.url, proof.pr.head] : []),
       "Baseline mismatches " + (proof.original?.wrong ?? "unknown"),
-      "Candidate mismatches " + (proof.corrected?.wrong ?? "unknown"),
+      ...(proof.corrected
+        ? ["Candidate mismatches " + proof.corrected.wrong]
+        : []),
       ...(proof.checks ?? []).map((c) => "- [" + c.name + "](" + c.url + ")"),
     ].join("\n"),
   );

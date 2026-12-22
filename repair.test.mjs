@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
-import { projectionSource, requestFix } from "./lib/repair-contract.mjs";
+import {
+  projectionSource,
+  requestFix,
+  usesUTC,
+} from "./lib/repair-contract.mjs";
 import {
   publish,
   verifyPR,
@@ -264,4 +268,15 @@ test("module selection excludes paths outside the repo and unsupported file type
   ])
     assert.throws(() => scope("org/project", path));
   assert.throws(() => scope("org/../project", "test.mjs"));
+});
+
+test("already-correct input is verified without proposing a second repair", () => {
+  const fixed = ledger.replace("getMonth", "getUTCMonth");
+  assert.equal(usesUTC(ledger), false);
+  assert.equal(usesUTC(fixed), true);
+  assert.throws(() => usesUTC(fixed + "run()"));
+  assert.throws(() =>
+    requestFix(fixed, observation, () => assert.fail("Unexpected Tirion call")),
+  );
+  assert.throws(() => usesUTC(fixed.replace("getUTCMonth", "getUTCHours")));
 });

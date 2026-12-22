@@ -9,7 +9,7 @@ Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion ge
 
 ## Follow a repair from failing example to checked PR
 
-Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reproduced **11 wrong months in 36 comparisons**, handed a failing observation to Tirion and tested its replacement on the actual ledger module. The candidate passed all 36 checks and a New Year regression test. Omega opened [draft PR #3](https://github.com/ranjeetds/NightGuard/pull/3), waited for the required scans on `f5bf0dd` and returned **REVIEW**. The human decision is whether UTC is the right ledger contract.
+Midnight UTC on January 1 landed in December on a Los Angeles host. Omega reproduced **11 wrong months in 36 comparisons**, handed a failing observation to Tirion and tested its replacement on the actual ledger module. The candidate passed all 36 checks and a New Year regression test. Omega opened [draft PR #3](https://github.com/ranjeetds/NightGuard/pull/3), waited for the required scans on `f5bf0dd` and returned **REVIEW**. The ledger specifies UTC and zero-based months. PR #3 has since merged. Both live commands now verify the ledger and return **CLEAN** without a model call or a new PR.
 
 [Run trace](examples/repair/review.json) · [Morning decision](examples/repair/morning.md) · [Resume trace](examples/repair/resume.json) · [Active main rules](https://github.com/ranjeetds/NightGuard/rules/30229514) · [Failed and corrected revisions](examples/repair/gate-replay.json)
 
@@ -24,7 +24,7 @@ node --test repair.test.mjs
 node --test --test-name-pattern='SIGKILL during verifier' shift.test.mjs
 ```
 
-For a live repair, use a clean checkout with the latest main commit available, Git, an authenticated GitHub CLI and configured Tirion. Run from the repository root. The first command makes a model call and reads public checks. It writes only local artifacts. Publishing requires repository write access and an explicit flag.
+For a live repair, use a clean checkout with the latest main commit available, Git, an authenticated GitHub CLI and configured Tirion. Run from the repository root. On an unfixed module the first command makes a model call and reads public checks. It writes only local artifacts. Publishing requires repository write access and an explicit flag.
 
 ```sh
 git fetch origin main
@@ -84,7 +84,6 @@ NightGuard can also check one date projection against timestamps from a service 
 Run from this checkout with Git, POSIX diff, a configured Tirion CLI and a public SonarQube Cloud project. The clean source file must match HEAD and SonarQube must have passed that revision on the default branch.
 
 ```sh
-node audit.mjs examples/ledger.mjs 3 examples/periods.txt ranjeetds_NightGuard --utc
 # Your own project, with an explicit set of deployment zones
 node audit.mjs ../service/ledger.mjs 42 ../timestamps.txt YOUR_SONAR_KEY --utc UTC Asia/Kolkata America/New_York
 ```
