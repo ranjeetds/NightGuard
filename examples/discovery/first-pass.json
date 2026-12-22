@@ -1,0 +1,951 @@
+{
+  "started": "2026-12-22T14:40:57.835Z",
+  "engine": "349331c8c6fc13805cef4b90a77a82149f5ac38e",
+  "corpus": "9d58d0bc3206ce9cdfe3853da0454d539954086ef53bed3543feffbe1b8a71c5",
+  "instants": 1462,
+  "zones": [
+    "UTC",
+    "America/Los_Angeles",
+    "America/New_York",
+    "Europe/Berlin",
+    "Asia/Kolkata",
+    "Asia/Kathmandu",
+    "Pacific/Chatham",
+    "Australia/Lord_Howe",
+    "Pacific/Honolulu",
+    "Australia/Adelaide",
+    "America/St_Johns",
+    "Pacific/Kiritimati",
+    "America/Sao_Paulo",
+    "Pacific/Pago_Pago"
+  ],
+  "steps": [
+    {
+      "step": "inventory",
+      "status": "started",
+      "time": "2026-12-22T14:40:57.888Z"
+    },
+    {
+      "step": "inventory",
+      "status": "passed",
+      "time": "2026-12-22T14:40:57.975Z"
+    },
+    {
+      "step": "discover",
+      "status": "started",
+      "time": "2026-12-22T14:40:57.976Z"
+    },
+    {
+      "step": "discover",
+      "status": "passed",
+      "time": "2026-12-22T14:40:59.102Z"
+    },
+    {
+      "step": "check",
+      "status": "started",
+      "time": "2026-12-22T14:40:59.103Z"
+    },
+    {
+      "step": "check",
+      "status": "passed",
+      "time": "2026-12-22T14:40:59.178Z"
+    }
+  ],
+  "cases": [
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "UTC",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "UTC",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "America/Los_Angeles",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "America/Los_Angeles",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 476,
+      "failures": {
+        "j": {
+          "count": 476,
+          "examples": [
+            {
+              "iso": "2024-03-11T00:15:00.000Z",
+              "wanted": "071",
+              "value": "070"
+            },
+            {
+              "iso": "2024-03-12T00:15:00.000Z",
+              "wanted": "072",
+              "value": "071"
+            },
+            {
+              "iso": "2024-03-13T00:15:00.000Z",
+              "wanted": "073",
+              "value": "072"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "America/New_York",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "America/New_York",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 476,
+      "failures": {
+        "j": {
+          "count": 476,
+          "examples": [
+            {
+              "iso": "2024-03-11T00:15:00.000Z",
+              "wanted": "071",
+              "value": "070"
+            },
+            {
+              "iso": "2024-03-12T00:15:00.000Z",
+              "wanted": "072",
+              "value": "071"
+            },
+            {
+              "iso": "2024-03-13T00:15:00.000Z",
+              "wanted": "073",
+              "value": "072"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Europe/Berlin",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Europe/Berlin",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 420,
+      "failures": {
+        "j": {
+          "count": 420,
+          "examples": [
+            {
+              "iso": "2024-04-01T00:15:00.000Z",
+              "wanted": "092",
+              "value": "091"
+            },
+            {
+              "iso": "2024-04-02T00:15:00.000Z",
+              "wanted": "093",
+              "value": "092"
+            },
+            {
+              "iso": "2024-04-03T00:15:00.000Z",
+              "wanted": "094",
+              "value": "093"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Asia/Kolkata",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Asia/Kolkata",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Asia/Kathmandu",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Asia/Kathmandu",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Pacific/Chatham",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Pacific/Chatham",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 350,
+      "failures": {
+        "j": {
+          "count": 350,
+          "examples": [
+            {
+              "iso": "2024-04-07T23:45:00.000Z",
+              "wanted": "098",
+              "value": "099"
+            },
+            {
+              "iso": "2024-04-08T23:45:00.000Z",
+              "wanted": "099",
+              "value": "100"
+            },
+            {
+              "iso": "2024-04-09T23:45:00.000Z",
+              "wanted": "100",
+              "value": "101"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Australia/Lord_Howe",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Australia/Lord_Howe",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 364,
+      "failures": {
+        "j": {
+          "count": 364,
+          "examples": [
+            {
+              "iso": "2024-04-07T23:45:00.000Z",
+              "wanted": "098",
+              "value": "099"
+            },
+            {
+              "iso": "2024-04-08T23:45:00.000Z",
+              "wanted": "099",
+              "value": "100"
+            },
+            {
+              "iso": "2024-04-09T23:45:00.000Z",
+              "wanted": "100",
+              "value": "101"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Pacific/Honolulu",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Pacific/Honolulu",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Australia/Adelaide",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Australia/Adelaide",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 364,
+      "failures": {
+        "j": {
+          "count": 364,
+          "examples": [
+            {
+              "iso": "2024-04-07T23:45:00.000Z",
+              "wanted": "098",
+              "value": "099"
+            },
+            {
+              "iso": "2024-04-08T23:45:00.000Z",
+              "wanted": "099",
+              "value": "100"
+            },
+            {
+              "iso": "2024-04-09T23:45:00.000Z",
+              "wanted": "100",
+              "value": "101"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "America/St_Johns",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "America/St_Johns",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 476,
+      "failures": {
+        "j": {
+          "count": 476,
+          "examples": [
+            {
+              "iso": "2024-03-11T00:15:00.000Z",
+              "wanted": "071",
+              "value": "070"
+            },
+            {
+              "iso": "2024-03-12T00:15:00.000Z",
+              "wanted": "072",
+              "value": "071"
+            },
+            {
+              "iso": "2024-03-13T00:15:00.000Z",
+              "wanted": "073",
+              "value": "072"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Pacific/Kiritimati",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Pacific/Kiritimati",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "America/Sao_Paulo",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "America/Sao_Paulo",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default",
+      "signature": "format,date",
+      "mode": "local",
+      "zone": "Pacific/Pago_Pago",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    },
+    {
+      "entry": "strftime.js",
+      "api": "default.utc()",
+      "signature": "format,date",
+      "mode": "UTC",
+      "zone": "Pacific/Pago_Pago",
+      "fields": [
+        "Y",
+        "m",
+        "d",
+        "H",
+        "M",
+        "S",
+        "j",
+        "u",
+        "w",
+        "U",
+        "W",
+        "z",
+        "s"
+      ],
+      "checks": 19006,
+      "invalid": 0,
+      "differences": 0,
+      "failures": {}
+    }
+  ],
+  "errors": [],
+  "target": {
+    "name": "strftime",
+    "revision": "f2d5290d284379c5266543a1dc37ec5de6fd428c",
+    "entries": [
+      "strftime.js"
+    ]
+  },
+  "summary": {
+    "default.utc() %j": {
+      "n": 2926,
+      "first": {
+        "iso": "2024-03-11T00:15:00.000Z",
+        "wanted": "071",
+        "value": "070"
+      },
+      "zone": "America/Los_Angeles"
+    }
+  },
+  "status": "REVIEW"
+}
