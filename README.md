@@ -78,3 +78,11 @@ Under `runs/<name>/`, inspect `shift.json` for deadlines, budget, decisions and 
 Run `node handoff.mjs quickcheck` after the live smoke example, or replace `quickcheck` with a completed shift name. This optional command requires a Git checkout, network access to SonarQube Cloud and an authenticated Tirion CLI. It makes a model request through Tirion. The separate Omega workflow checks saved assertions, verifies the SonarQube analysis against the local HEAD and requests a read-only review of the isolated candidate. A missing or stale gate blocks review. Inspect `runs/<name>/handoff.json`. The gate covers main, not the unmerged candidate. No merge is performed.
 
 Tirion built the live shift and its initial tests. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation.
+
+## Inspect a recorded review
+
+[Audit log](examples/evidence/audit.json) · [Per-zone results](examples/evidence/morning.md) · [Proposed diff](examples/evidence/candidate.patch) · [Recovery handoff](examples/evidence/recovery-review.json)
+
+These are two separate live demonstrations using the public billing sample at commit `3dcedc4`. The audit used the six rows in `examples/periods.txt` against `sample/billing.mjs` line 3. The recovery handoff used a single interrupted smoke run. Neither log represents the six-hour shift.
+
+The audit and handoff assume Git and diff in `/usr/bin`. They locate Tirion and GitHub CLI in standard system, Homebrew or user-local bin directories and reject group-writable or world-writable binaries. Keep the run directory private. A failed workflow leaves a HOLD result. Inspect the last started step, resolve it, then rerun the command.

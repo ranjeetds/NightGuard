@@ -1,0 +1,45 @@
+{
+  "run": "film",
+  "smoke": true,
+  "time": "2026-12-22T13:33:38.315Z",
+  "verdict": "REVIEW",
+  "steps": [
+    {
+      "step": "evidence",
+      "status": "started",
+      "time": "2026-12-22T13:33:38.328Z"
+    },
+    {
+      "step": "evidence",
+      "status": "passed",
+      "time": "2026-12-22T13:33:38.371Z"
+    },
+    {
+      "step": "sonar",
+      "status": "started",
+      "time": "2026-12-22T13:33:38.372Z"
+    },
+    {
+      "step": "sonar",
+      "status": "passed",
+      "time": "2026-12-22T13:33:39.018Z"
+    },
+    {
+      "step": "review",
+      "status": "started",
+      "time": "2026-12-22T13:33:39.019Z"
+    },
+    {
+      "step": "review",
+      "status": "passed",
+      "time": "2026-12-22T13:33:42.854Z"
+    }
+  ],
+  "checks": 10,
+  "revision": "3dcedc46f887d53282f180468382a98088a1bec9",
+  "mainGate": {
+    "revision": "3dcedc46f887d53282f180468382a98088a1bec9",
+    "analysis": "87c9ac7f-5370-4c26-9432-a1f0f131eecc",
+    "status": "OK"
+  }
+}
