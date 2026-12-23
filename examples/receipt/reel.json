@@ -1,0 +1,52 @@
+{
+  "queue": [
+    {
+      "attempts": {
+        "investigator": 1,
+        "verifier": 2
+      }
+    }
+  ],
+  "final": [
+    {
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "actual": 29,
+      "expected": 29
+    },
+    {
+      "actual": 29,
+      "expected": 29
+    },
+    {
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "actual": 1,
+      "expected": 1
+    }
+  ]
+}

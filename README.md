@@ -7,6 +7,8 @@ Reproduce a timezone-sensitive billing failure, isolate the change and test it b
 
 Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion generated the live workflow and recovery tests. Omega coordinates two Codex agents. One investigates the failure and the other picks independent boundary cases. NightGuard runs those checks against an isolated candidate before recommending it.
 
+**[Judge verification guide](JUDGES.md)** · Trace Tirion’s build, reproduce the restart and test a lost GitHub response.
+
 ## Explore the morning report
 
 [Open the dashboard](https://ranjeetds.github.io/NightGuard/) · [Inspect gate recovery](https://ranjeetds.github.io/NightGuard/recovery.html) · [Recorded checks and diff](docs/gate.json)
@@ -51,7 +53,13 @@ In [PR #5](https://github.com/ranjeetds/NightGuard/pull/5), CI passed and SonarQ
 
 A green draft skips Tirion. A failing draft is eligible only when all required test runs pass and the SonarQube app reports one matching open S2871 finding. The only edit allowed is an explicit ascending comparator for a simple `Object.keys` sort in a validator assertion with ordered lowercase ASCII keys under `lib/`. Omega checks the proposed expression, parses the changed module and checks key ordering without executing code from the branch. GitHub must still have the expected head when it accepts the commit. Both app-bound checks must pass on the new revision before **REVIEW**. Changed branches, unsupported findings, failed tests and a second failed gate stop the workflow at **HOLD**. Nothing merges automatically.
 
-Inspect `review.json` in the printed run directory. A local reservation prevents a duplicate attempt on the same head. After an interruption inspect the draft before resuming. An existing correction can be checked again at its new SHA. A failed correction needs a human.
+Inspect `review.json` in the printed run directory. A local reservation prevents a duplicate attempt on the same head. Before sending the one conditional commit, NightGuard also saves the draft number, base, branch, parent, finding and intended file fingerprint under `runs/`. Keep this private directory across restarts.
+
+If the commit reply disappears, the watcher reads the draft up to three times. It requires a verified commit by the expected account, the exact parent and message, one modified line in one file, and the expected file contents. Both required checks must pass on that revision. An absent or conflicting edit stays on HOLD.
+
+After a process interruption, repeat the original `--watch` command with the **original** head in the same checkout. A saved intent makes recovery read-only. It reconstructs the permitted edit from the parent and verifies the current head without another model call or mutation. If no matching commit can be proven, inspect the draft manually. Keep the reservation and intent in place. This protection covers the validator correction, not arbitrary tool calls or draft creation.
+
+Run `node --test gate-recovery.test.mjs` to exercise the [recorded PR #8 replay](JUDGES.md), missing replies and restarts without network access.
 
 ## Morning report for a full shift
 

@@ -58,6 +58,7 @@ const files = [
   "formatter-repair.mjs",
   "lib/repair-github.mjs",
   "lib/gate-recovery.mjs",
+  "lib/gate-intent.mjs",
   "lib/gate-services.mjs",
   "lib/ordinal.mjs",
   "lib/formatter-run.mjs",
