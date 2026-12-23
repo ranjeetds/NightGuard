@@ -1,0 +1,48 @@
+[
+  {
+    "time": "2026-12-22T19:17:21.803Z",
+    "verdict": "REVIEW",
+    "night": {
+      "elapsed": 21615445,
+      "calls": 26,
+      "retries": 0,
+      "checks": 65,
+      "controls": 26,
+      "final": 91
+    },
+    "rerun": {
+      "baseline": 52,
+      "candidate": 91
+    },
+    "revision": "1aa70330a57e80c73602caaa5a3f8d0de62b2aca",
+    "mainGate": {
+      "revision": "1aa70330a57e80c73602caaa5a3f8d0de62b2aca",
+      "analysis": "cd700606-e8c2-4850-b1aa-468711b93fcd",
+      "status": "OK"
+    },
+    "tirion": "REVIEW"
+  },
+  {
+    "time": "2026-12-23T01:02:43.362Z",
+    "verdict": "REVIEW",
+    "night": {
+      "elapsed": 21615445,
+      "calls": 26,
+      "retries": 0,
+      "checks": 65,
+      "controls": 26,
+      "final": 91
+    },
+    "rerun": {
+      "baseline": 52,
+      "candidate": 91
+    },
+    "revision": "3b3f3c7fa351cd47cad9428263cb877a2f1116d0",
+    "mainGate": {
+      "revision": "3b3f3c7fa351cd47cad9428263cb877a2f1116d0",
+      "analysis": "18898cce-ffd5-4e74-8e62-3a608ecdb306",
+      "status": "OK"
+    },
+    "tirion": "REVIEW"
+  }
+]

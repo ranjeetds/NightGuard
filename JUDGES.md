@@ -96,4 +96,6 @@ Run `node --test gate-recovery.test.mjs` to include a fresh watcher restart, an 
 
 ## 2:38 · Read the morning report
 
-The [public invoice example](https://ranjeetds.github.io/NightGuard/) is a dated checkpoint from the separate 13-zone billing run. Expand Los Angeles to see the original result and the UTC candidate. This checkpoint covers nine batches. Only the completed shift log can establish six hours of unattended work.
+In the [morning report](https://ranjeetds.github.io/NightGuard/), expand Los Angeles to see how March 1 became February 28. The [original log](runs/2026-12-22/events.jsonl) covers 13 scheduled batches over 6 hours and 15.445 seconds with 26 calls reserved and zero retries. The crash test at 0:48 was a separate run.
+
+[Verify every day number offline](runs/2026-12-22/) with Python. There were 13 errors in 52 baseline observations. The candidate passed 65 probes and 26 UTC controls. The [two review summaries](runs/2026-12-22/reviews.json) explain the different base commits in the video and on the dashboard. Both left the billing decision with a human.

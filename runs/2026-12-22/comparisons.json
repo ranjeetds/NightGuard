@@ -1,0 +1,864 @@
+{
+  "baseline": [
+    {
+      "zone": "UTC",
+      "iso": "2026-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2026-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 28
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2026-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-04-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-04-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2026-04-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2026-04-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-05-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-05-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2026-05-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2026-05-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-06-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-06-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2026-06-01T00:15:00Z",
+      "expected": 1,
+      "actual": 31
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2026-06-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-07-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-07-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2026-07-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2026-07-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-08-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-08-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2026-08-01T00:15:00Z",
+      "expected": 1,
+      "actual": 31
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2026-08-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-09-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-09-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2026-09-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2026-09-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-10-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-10-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2026-10-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2026-10-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-11-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-11-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2026-11-01T00:15:00Z",
+      "expected": 1,
+      "actual": 31
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2026-11-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-12-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-12-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2026-12-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2026-12-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-01-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-01-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2027-01-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2027-01-01T23:45:00Z",
+      "expected": 1,
+      "actual": 2
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-02-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-02-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2027-02-01T00:15:00Z",
+      "expected": 1,
+      "actual": 31
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2027-02-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2027-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 28
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2027-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    }
+  ],
+  "candidate": [
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2026-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2026-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2024-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "America/Los_Angeles",
+      "iso": "2025-01-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2026-03-08T06:59:59.000Z",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2026-04-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2026-04-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2028-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "Asia/Kolkata",
+      "iso": "2025-01-31T23:59:59.000Z",
+      "expected": 31,
+      "actual": 31
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2027-11-07T06:00:01.000Z",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2026-05-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2026-05-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2032-02-28T23:59:59.000Z",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "iso": "2025-02-28T23:59:59.000Z",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2028-03-12T07:00:01.000Z",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2026-06-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2026-06-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2036-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "America/St_Johns",
+      "iso": "2025-04-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2029-11-04T05:59:59.000Z",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2026-07-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2026-07-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2040-02-28T23:59:59.000Z",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "zone": "Australia/Adelaide",
+      "iso": "2025-04-30T23:59:59.000Z",
+      "expected": 30,
+      "actual": 30
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2030-03-10T07:00:01.000Z",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2026-08-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2026-08-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2044-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "Pacific/Honolulu",
+      "iso": "2025-06-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2031-11-02T05:59:59.000Z",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2026-09-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2026-09-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2048-02-28T23:59:59.000Z",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "iso": "2025-06-30T23:59:59.000Z",
+      "expected": 30,
+      "actual": 30
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2032-03-14T07:00:01.000Z",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2026-10-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2026-10-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2052-02-28T23:59:59.000Z",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "zone": "Europe/Berlin",
+      "iso": "2025-07-31T23:59:59.000Z",
+      "expected": 31,
+      "actual": 31
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2033-11-06T06:00:01.000Z",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2026-11-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2026-11-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2056-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "America/Sao_Paulo",
+      "iso": "2025-09-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2034-03-12T06:59:59.000Z",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2026-12-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2026-12-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2060-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "Pacific/Chatham",
+      "iso": "2025-09-30T23:59:59.000Z",
+      "expected": 30,
+      "actual": 30
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2035-11-04T06:00:01.000Z",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2027-01-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2027-01-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2064-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "iso": "2025-10-31T23:59:59.000Z",
+      "expected": 31,
+      "actual": 31
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2036-03-09T07:00:01.000Z",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2027-02-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2027-02-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2068-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2025-12-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2037-11-01T05:59:59.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2027-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2027-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2072-02-29T00:00:01.000Z",
+      "expected": 29,
+      "actual": 29
+    },
+    {
+      "zone": "Pacific/Pago_Pago",
+      "iso": "2026-01-01T00:00:01.000Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "America/New_York",
+      "iso": "2038-03-14T06:59:59.000Z",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-04-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-04-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-05-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-05-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-06-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-06-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-07-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-07-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-08-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-08-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-09-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-09-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-10-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-10-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-11-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-11-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-12-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2026-12-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-01-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-01-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-02-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-02-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-03-01T00:15:00Z",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "zone": "UTC",
+      "iso": "2027-03-01T23:45:00Z",
+      "expected": 1,
+      "actual": 1
+    }
+  ]
+}
