@@ -13,7 +13,9 @@ Built for [Night Shift](https://wemakedevs.org/hackathons/nightshift). Tirion ge
 
 [Open the dashboard](https://ranjeetds.github.io/NightGuard/) · [Inspect gate recovery](https://ranjeetds.github.io/NightGuard/recovery.html) · [Recorded checks and diff](docs/gate.json)
 
-The dashboard is a dated snapshot of the sample billing run at batch 9 of 13. Open a zone to compare the expected and observed billing days. The public page omits private agent responses and raw logs.
+**13 zones in 6h 00m 15s.** The sample returned 13 incorrect invoice dates. All 91 final comparisons passed on the isolated UTC candidate. Tirion left a human decision on the billing calendar. [Read the original log](runs/2026-12-22/events.jsonl) or [verify the results offline](runs/2026-12-22/).
+
+The first screenshot shows the ninth checkpoint during the run. The dashboard now includes every batch.
 
 | [Morning report](https://ranjeetds.github.io/NightGuard/) | [SonarQube recovery](https://ranjeetds.github.io/NightGuard/recovery.html) |
 | --- | --- |
@@ -194,7 +196,7 @@ Under `runs/<name>/`, inspect `shift.json` for deadlines, budget, decisions and 
 
 Run `node handoff.mjs quickcheck` after the live smoke example, or replace `quickcheck` with a completed shift name. This optional command requires a Git checkout, network access to SonarQube Cloud and an authenticated Tirion CLI. It makes a model request through Tirion. The separate Omega workflow checks saved assertions, verifies the SonarQube analysis against the local HEAD and requests a read-only review of the isolated candidate. A missing or stale gate blocks review. Inspect `runs/<name>/handoff.json`. The gate covers main, not the unmerged candidate. No merge is performed.
 
-Tirion built the live shift, its initial tests and the initial repair contract. It supplied the correction in PR #3. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation.
+Tirion built the live shift, its initial tests and the initial repair contract. It supplied the correction in PR #3. Codex provided the model for Tirion and the runtime agents, and assisted with the initial prototype, integration, handoff, testing, CI and documentation. The demo uses Kokoro for synthesized narration.
 
 ## Inspect a recorded review
 
